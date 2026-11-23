@@ -18,7 +18,6 @@
     {{ $bootstrapStyle := resources.Get "vendor/bootstrap/scss/bootstrap.scss"
         | resources.ExecuteAsTemplate "vendor/bootstrap/scss/bootstrap.scss" .
         | css.Sass $options
-        | minify
         | fingerprint "sha512" }}
     <link href="{{ $bootstrapStyle.Permalink }}" rel="stylesheet" integrity="{{ $bootstrapStyle.Data.Integrity }}" crossorigin="anonymous">
     <link rel="preload" href="{{ $bootstrapStyle.Permalink }}" as="style" integrity="{{ $bootstrapStyle.Data.Integrity }}" crossorigin="anonymous">

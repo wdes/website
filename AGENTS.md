@@ -77,6 +77,11 @@ Guidance for AI coding agents working in this repository.
   libsass-only and is silently ignored by the Dart Sass transpiler, which
   leaves DevTools with an unresolvable `hugostdin:/…` source and no CSS to
   show.
+- Never pipe `css.Sass` output through `minify`: Sass already emits
+  compressed CSS, and Hugo's minifier strips the trailing
+  `/*# sourceMappingURL=… */` comment, which detaches the published
+  stylesheet from its map. Drop `| minify` from CSS pipelines only (the JS
+  one still needs it).
 
 ## Build & run
 
