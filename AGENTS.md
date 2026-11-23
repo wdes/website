@@ -72,6 +72,11 @@ Guidance for AI coding agents working in this repository.
   Dart Sass`. Dart Sass output differs cosmetically from libsass (`rgba()` →
   `hsla()`, fractional color channels, more decimal places); reviewed and
   visually equivalent for this Bootstrap version.
+- Source maps: `css.Sass` needs `"sourceMapIncludeSources" true` to embed the
+  SCSS in the `.map`. The obvious-looking `"sourceMapContent"` option is
+  libsass-only and is silently ignored by the Dart Sass transpiler, which
+  leaves DevTools with an unresolvable `hugostdin:/…` source and no CSS to
+  show.
 
 ## Build & run
 

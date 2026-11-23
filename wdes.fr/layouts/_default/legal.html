@@ -14,7 +14,7 @@
     <link href="{{ .Site.BaseURL }}favicon.ico" rel="shortcut icon" type="image/x-icon">
 
     <!-- Vendor CSS Files -->
-    {{ $options := (dict "targetPath" "assets/vendor/bootstrap/css/bootstrap.css" "outputStyle" "compressed" "enableSourceMap" true) }}
+    {{ $options := (dict "targetPath" "assets/vendor/bootstrap/css/bootstrap.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
     {{ $bootstrapStyle := resources.Get "vendor/bootstrap/scss/bootstrap.scss"
         | resources.ExecuteAsTemplate "vendor/bootstrap/scss/bootstrap.scss" .
         | css.Sass $options

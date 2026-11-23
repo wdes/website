@@ -131,7 +131,7 @@
     <link href="{{ .Site.BaseURL }}favicon.ico" rel="shortcut icon" type="image/x-icon">
 
     <!-- Vendor CSS Files -->
-    {{ $options := (dict "targetPath" "assets/vendor/bootstrap/css/bootstrap.css" "outputStyle" "compressed" "enableSourceMap" true) }}
+    {{ $options := (dict "targetPath" "assets/vendor/bootstrap/css/bootstrap.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
     {{ $bootstrapStyle := resources.Get "vendor/bootstrap/scss/bootstrap.scss"
         | resources.ExecuteAsTemplate "vendor/bootstrap/scss/bootstrap.scss" .
         | css.Sass $options
@@ -139,7 +139,7 @@
         | fingerprint "sha512" }}
     <link href="{{ $bootstrapStyle.Permalink }}" rel="stylesheet" integrity="{{ $bootstrapStyle.Data.Integrity }}" crossorigin="anonymous">
     <link rel="preload" href="{{ $bootstrapStyle.Permalink }}" as="style" integrity="{{ $bootstrapStyle.Data.Integrity }}" crossorigin="anonymous">
-    {{ $options := (dict "targetPath" "assets/vendor/aos/aos.css" "outputStyle" "compressed" "enableSourceMap" true) }}
+    {{ $options := (dict "targetPath" "assets/vendor/aos/aos.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
     {{ $aosStyle := resources.Get "vendor/aos/sass/aos.scss"
         | resources.ExecuteAsTemplate "vendor/aos/sass/aos.scss" .
         | css.Sass $options
@@ -149,7 +149,7 @@
     <link rel="preload" href="{{ $aosStyle.Permalink }}" as="style" integrity="{{ $aosStyle.Data.Integrity }}" crossorigin="anonymous">
 
     <!-- Template Main CSS File -->
-    {{ $options := (dict "targetPath" "assets/css/style.css" "outputStyle" "compressed" "enableSourceMap" true) }}
+    {{ $options := (dict "targetPath" "assets/css/style.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
     {{ $mainStyle := resources.Get "css/style.scss"
         | resources.ExecuteAsTemplate "css/style.scss" .
         | css.Sass $options
@@ -158,7 +158,7 @@
     <link href="{{ $mainStyle.Permalink }}" rel="stylesheet" integrity="{{ $mainStyle.Data.Integrity }}" crossorigin="anonymous">
     <link rel="preload" href="{{ $mainStyle.Permalink }}" as="style" integrity="{{ $mainStyle.Data.Integrity }}" crossorigin="anonymous">
 
-    {{ $options := (dict "targetPath" "assets/vendor/MaterialDesignIcons/css/materialdesignicons.min.css" "outputStyle" "compressed" "enableSourceMap" true) }}
+    {{ $options := (dict "targetPath" "assets/vendor/MaterialDesignIcons/css/materialdesignicons.min.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
     {{ $mdiStyle := resources.Get "vendor/MaterialDesignIcons/scss/materialdesignicons.scss"
         | resources.ExecuteAsTemplate "vendor/MaterialDesignIcons/scss/materialdesignicons.scss" .
         | css.Sass $options
@@ -166,7 +166,7 @@
         | fingerprint "sha512" }}
     <link href="{{ $mdiStyle.Permalink }}" rel="stylesheet" integrity="{{ $mdiStyle.Data.Integrity }}" crossorigin="anonymous">
 
-    {{ $options := (dict "targetPath" "assets/vendor/font-mfizz/css/font-mfizz.min.css" "outputStyle" "compressed" "enableSourceMap" true) }}
+    {{ $options := (dict "targetPath" "assets/vendor/font-mfizz/css/font-mfizz.min.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
     {{ $fontMizzStyle := resources.Get "vendor/font-mfizz/font-mfizz.scss"
         | resources.ExecuteAsTemplate "vendor/font-mfizz/font-mfizz.scss" .
         | css.Sass $options
@@ -572,7 +572,7 @@
     <script src="{{ $typedLibJs.Permalink }}" integrity="{{ $typedLibJs.Data.Integrity }}" crossorigin="anonymous"></script>
 
     <!-- Template Main JS File -->
-    {{ $options := (dict "targetPath" "assets/js/main.js" "enableSourceMap" true) }}
+    {{ $options := (dict "targetPath" "assets/js/main.js" "enableSourceMap" true "sourceMapIncludeSources" true) }}
     {{ $mainJs := resources.Get "js/main.js"
         | js.Build $options
         | minify
