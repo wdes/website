@@ -6,7 +6,7 @@
     <title>{{ .Page.Language.Title }}</title>
     <meta name="description" content="{{ i18n "index-page.desc" }}">
     <link rel="canonical" href="{{ .Permalink }}">
-    {{ $shareURL := printf "%sassets/img/share-%s.png" .Site.BaseURL .Page.Language.Lang }}
+    {{ $shareURL := printf "%sassets/img/og-%s.png" .Site.BaseURL .Page.Language.Lang }}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@wdesfr" />
     <meta name="twitter:title" content="{{ .Page.Language.Title }}" />

@@ -9,7 +9,7 @@
     <meta name="author" content="William Desportes">
     <title>{{ i18n "legal.page-title" }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
-    {{ $shareURL := printf "%sassets/img/share-%s.png" .Site.BaseURL .Lang }}
+    {{ $shareURL := printf "%sassets/img/og-%s.png" .Site.BaseURL .Lang }}
     {{ $ogLocale := dict "fr" "fr_FR" "en" "en_US" }}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@wdesfr" />
