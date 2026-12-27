@@ -20,11 +20,12 @@ Guidance for AI coding agents working in this repository.
 └── wdes.fr/                # the Hugo site (root for Hugo commands)
     ├── config.toml
     ├── archetypes/
-    ├── assets/             # SCSS, JS, vendor SCSS bundled & fingerprinted by Hugo
+    ├── assets/             # style.scss + main.js + vendor/ (Bootstrap SCSS, AOS, MDI, font-mfizz), compiled & fingerprinted by Hugo
     ├── content/            # _index.md (home), legal.{fr,en}.md, app-privacy-policy.fr.md
     ├── i18n/               # fr.toml, en.toml — all UI strings live here
     ├── layouts/_default/   # index.html (home), legal.html, app-privacy-policy.html
-    ├── static/             # served as-is (favicon, robots.txt, /static/assets/{img,logo})
+    ├── layouts/partials/   # icon.html (inline SVG set), logo-mark.html (recolourable W mark)
+    ├── static/             # served as-is (favicon, robots.txt, /static/assets/{img,logo,vendor}, /static/vendor)
     └── public/             # build output (gitignored)
 ```
 
@@ -71,7 +72,7 @@ Guidance for AI coding agents working in this repository.
   `floryn90/hugo:*` do not and fail with `TOCSS-DART ... You need to install
   Dart Sass`. Dart Sass output differs cosmetically from libsass (`rgba()` →
   `hsla()`, fractional color channels, more decimal places); reviewed and
-  visually equivalent for this Bootstrap version.
+  visually equivalent.
 - Source maps: `css.Sass` needs `"sourceMapIncludeSources" true` to embed the
   SCSS in the `.map`. The obvious-looking `"sourceMapContent"` option is
   libsass-only and is silently ignored by the Dart Sass transpiler, which
@@ -109,9 +110,25 @@ The CI workflow runs `make build`, then copies `wdes.fr/public/*` onto the
 
 ## When editing templates
 
-- `layouts/_default/index.html` is the home page. It embeds Bootstrap, AOS,
-  Material Design Icons and font-mfizz, all compiled from `assets/vendor/**`
-  via `css.Sass | minify | fingerprint "sha512"` and emitted with SRI hashes.
+- `layouts/_default/index.html` is the home page. It loads a single stylesheet
+  (`assets/css/style.scss`, compiled via `css.Sass` with source maps, no
+  `minify`) and a single script (`assets/js/main.js`, via
+  `js.Build | minify`), both fingerprinted with SRI hashes.
+- `style.scss` starts by importing the **Bootstrap 5 grid** from
+  `assets/vendor/bootstrap/scss/**` (functions, variables, mixins, containers,
+  grid, utilities — no Bootstrap components/reboot, so they don't clash with
+  the custom design). Its `$grid-breakpoints` are set to the design's
+  breakpoints: sm 576, md 641, lg 961, xl 1025, xxl 1228. Templates use
+  Bootstrap `.row` / `.col-*` classes for every responsive layout. Per-section
+  gutters and column ratios live in the "Bootstrap grid tuning" block near the
+  end of `style.scss` (`.row-hero`, `.row-bento`, `.col-hero-copy`, …).
+- The rest of `style.scss` is the custom design system (CSS custom properties
+  under `:root`, cards, buttons, hero…). Icons are inline SVGs from
+  `layouts/partials/icon.html` (call `{{ partial "icon.html" "name" }}`), and
+  the Wdes "W" mark comes from `layouts/partials/logo-mark.html` (uses
+  `currentColor`, so it inherits the surrounding text colour).
+- The legal pages reuse the same `style.scss` and brand header; their content
+  is wrapped in `.legal-card` sections.
 - The `<!--sse-->…<!--/sse-->` fences mark blocks that are **stripped from
   search-engine indexing** by some crawlers. Keep contact info and personal
   data inside them.
