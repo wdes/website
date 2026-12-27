@@ -3,6 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://wdes.fr/fr/</loc>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
@@ -15,8 +16,20 @@
                 />
   </url><url>
     <loc>https://wdes.fr/fr/app-privacy-policy/</loc>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://wdes.fr/fr/app-privacy-policy/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://wdes.fr/en/app-privacy-policy/"
+                />
   </url><url>
     <loc>https://wdes.fr/fr/legal/</loc>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
@@ -26,6 +39,45 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://wdes.fr/en/legal/"
+                />
+  </url><url>
+    <loc>https://wdes.fr/fr/services/facturation-electronique/</loc>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://wdes.fr/fr/services/facturation-electronique/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://wdes.fr/en/services/e-invoicing/"
+                />
+  </url><url>
+    <loc>https://wdes.fr/fr/services/support-long-terme/</loc>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://wdes.fr/fr/services/support-long-terme/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://wdes.fr/en/services/long-term-support/"
+                />
+  </url><url>
+    <loc>https://wdes.fr/fr/services/paiements-kyc/</loc>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://wdes.fr/fr/services/paiements-kyc/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://wdes.fr/en/services/payments-kyc/"
                 />
   </url>
 </urlset>

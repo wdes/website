@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>Wdes SAS website</title>
+		<title>Wdes SAS: open-source, e-invoicing and AI consulting</title>
 		<link>https://wdes.fr/en/</link>
-		<description>Recent content on Wdes SAS website</description>
+		<description>Recent content on Wdes SAS: open-source, e-invoicing and AI consulting</description>
 		<generator>Hugo</generator>
 		<language>en</language>
 		
@@ -12,13 +12,43 @@
 			<copyright>2014-2026 William Desportes</copyright>
 		
 		
+			<lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
 			<atom:link href="https://wdes.fr/en/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title></title>
+				<link>https://wdes.fr/en/app-privacy-policy/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://wdes.fr/en/app-privacy-policy/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title></title>
 				<link>https://wdes.fr/en/legal/</link>
-				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://wdes.fr/en/legal/</guid>
 				<description></description>
+			</item>
+			<item>
+				<title>Electronic invoicing: Factur-X, SuperPDP and Chorus Pro</title>
+				<link>https://wdes.fr/en/services/e-invoicing/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://wdes.fr/en/services/e-invoicing/</guid>
+				<description>&lt;h2 id=&#34;in-short&#34;&gt;In short&lt;/h2&gt;&#xA;&lt;p&gt;Wdes SAS sets up end-to-end electronic invoicing: generating Factur-X invoices, submitting and tracking them on a partner dematerialisation platform (SuperPDP), delivering them to Chorus Pro and checking company data.&lt;/p&gt;&#xA;&lt;h2 id=&#34;what-we-handle&#34;&gt;What we handle&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Factur-X invoices&lt;/strong&gt;: PDF/A-3 files with embedded XML, compliant profiles, VAT breakdown, payment references and credit notes.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;SuperPDP&lt;/strong&gt;: invoice submission and tracking of statuses, events and rejections.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Chorus Pro&lt;/strong&gt;: delivery of invoices to the public platform.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Other documents&lt;/strong&gt;: proformas, purchase orders and self-billing.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Company data&lt;/strong&gt;: INSEE and INPI API lookups (SIREN/SIRET, status, address) and URSSAF vigilance certificate tracking.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Dolibarr&lt;/strong&gt;: help installing and configuring the electronic invoicing module.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;who-it-is-for&#34;&gt;Who it is for&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Software vendors that need to add electronic invoicing to their product.&lt;/li&gt;&#xA;&lt;li&gt;Companies that invoice the public sector through Chorus Pro.&lt;/li&gt;&#xA;&lt;li&gt;Organisations using Dolibarr that want to enable its electronic invoicing module.&lt;/li&gt;&#xA;&lt;li&gt;Marketplaces and platforms that issue invoices on behalf of their sellers.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;how-it-fits-into-your-tools&#34;&gt;How it fits into your tools&lt;/h2&gt;&#xA;&lt;p&gt;We start from your existing software: a business application, an ERP, a management tool or the Dolibarr module. The invoicing flow is connected to your customer and product data, then tested against real cases before going live: simple invoices, credit notes, platform rejections, status changes.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Long-term software maintenance and modernisation</title>
+				<link>https://wdes.fr/en/services/long-term-support/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://wdes.fr/en/services/long-term-support/</guid>
+				<description>&lt;h2 id=&#34;in-short&#34;&gt;In short&lt;/h2&gt;&#xA;&lt;p&gt;Wdes SAS takes care of maintaining and modernising legacy software. We work step by step: your tool keeps running while we strengthen the code, dependencies, tests and security.&lt;/p&gt;&#xA;&lt;h2 id=&#34;what-we-do&#34;&gt;What we do&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Step-by-step upgrades&lt;/strong&gt;: taking over existing code without a full rewrite.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Day-to-day maintenance&lt;/strong&gt;: fixes, updates and small changes.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Dependencies and security&lt;/strong&gt;: obsolete components, updates, access-rights reviews and vulnerability fixes.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Automated tests&lt;/strong&gt;: a safety net to check every change before it goes live.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Documentation and handover&lt;/strong&gt;: readable, documented code that another team can take over.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;what-should-ring-alarm-bells&#34;&gt;What should ring alarm bells?&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Updates postponed for months.&lt;/li&gt;&#xA;&lt;li&gt;Abandoned components that no longer receive security fixes.&lt;/li&gt;&#xA;&lt;li&gt;Changes that break features without anyone noticing.&lt;/li&gt;&#xA;&lt;li&gt;A single person who understands the code.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;our-approach&#34;&gt;Our approach&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Assessment&lt;/strong&gt;: code, dependencies, tests and security.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Prioritisation&lt;/strong&gt;: what has to be handled now and what can wait.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Upgrade in batches&lt;/strong&gt;: short steps, delivered and checked.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Ongoing support&lt;/strong&gt;: maintenance, updates and changes over time.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;You stay in control of your technical choices: we document what is done and pass on the knowledge your team needs to stay self-sufficient.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Payments and identity verification (KYC/KYB)</title>
+				<link>https://wdes.fr/en/services/payments-kyc/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://wdes.fr/en/services/payments-kyc/</guid>
+				<description>&lt;h2 id=&#34;in-short&#34;&gt;In short&lt;/h2&gt;&#xA;&lt;p&gt;Wdes SAS integrates payments and identity checks into your platform: collecting from customers, ring-fencing funds, paying sellers out and verifying individuals (KYC) as well as companies (KYB).&lt;/p&gt;&#xA;&lt;h2 id=&#34;what-we-handle&#34;&gt;What we handle&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;SEPA direct debits&lt;/strong&gt;: collecting from customers by direct debit.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Strong customer authentication (SCA)&lt;/strong&gt;: the authentication flow required for online payments.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Wallets&lt;/strong&gt;: dedicated wallets to keep funds separate.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Money movements&lt;/strong&gt;: pay-ins, pay-outs and bank wires.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Financial tracking&lt;/strong&gt;: fees, statements and accounting exports.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Identity verification (KYC/KYB)&lt;/strong&gt;: documents, hosted flow, expiry dates and revalidation.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;typical-uses&#34;&gt;Typical uses&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Marketplaces that collect on behalf of sellers and pay out their sales.&lt;/li&gt;&#xA;&lt;li&gt;Platforms that must verify their users&amp;rsquo; identity before opening an account.&lt;/li&gt;&#xA;&lt;li&gt;Companies that collect from their customers recurrently by SEPA direct debit.&lt;/li&gt;&#xA;&lt;li&gt;Software vendors adding a payment module to their product.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;our-approach&#34;&gt;Our approach&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Scoping&lt;/strong&gt;: who pays, who receives, when, with which documents and which fees.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Integration&lt;/strong&gt;: MangoPay API, wallets, SEPA direct debits, strong authentication and the KYC/KYB flow.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Checks&lt;/strong&gt;: fees, statements, accounting exports and expiry-date tracking for documents.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Follow-up&lt;/strong&gt;: handling rejections, reminders for expired documents and flow adjustments.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;You stay in control of your technical choices: the code and flow documentation stay with you, and the payment provider can be changed without starting from scratch.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

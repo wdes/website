@@ -1,0 +1,42 @@
+# Wdes SAS
+
+> Entreprise française (SAS) basée à Gourin, en Bretagne. Ingénierie open-source, API, facturation électronique, paiements et KYC/KYB, infrastructure et conseil en IA. Dirigeant : William Desportes.
+
+## Liens
+- FR : https://wdes.fr/fr/
+- EN : https://wdes.fr/en/
+- GitHub : https://github.com/wdes
+- GitLab : https://gitlab.com/wdes
+- LinkedIn : https://www.linkedin.com/company/wdes/
+- Mentions légales (FR) : https://wdes.fr/fr/legal/
+- Legal notice (EN) : https://wdes.fr/en/legal/
+
+## Services
+- Conseil et intégration IA : intégration de LLM dans les outils internes, tests métier et contrôles des réponses.
+- Développement logiciel et API : API REST PHP/Laravel et Rust, back-office Angular, applications React Native, SDK, notifications.
+- Facturation électronique : Factur-X, SuperPDP, Chorus Pro, Dolibarr. FR : https://wdes.fr/fr/services/facturation-electronique/ — EN : https://wdes.fr/en/services/e-invoicing/
+- Paiements et contrôle d'identité (KYC/KYB) : MangoPay, SEPA, SCA, wallets, payins/payouts, vérification d'identité. FR : https://wdes.fr/fr/services/paiements-kyc/ — EN : https://wdes.fr/en/services/payments-kyc/
+- Vérification d'entreprises partenaires : annuaire INSEE/INPI (SIREN/SIRET), attestation de vigilance URSSAF.
+- Maintenance longue durée : mise à niveau progressive et maintenance de logiciels anciens. FR : https://wdes.fr/fr/services/support-long-terme/ — EN : https://wdes.fr/en/services/long-term-support/
+- Infrastructure et hébergement : AWS, OVH, Infomaniak, sauvegardes 3-2-1, Sentry, mises en ligne, supervision.
+- Audit et sécurité : audit du code, contrôle des accès, correction des failles.
+- Appui à votre équipe : relecture de code, renfort sur les développements, traitement des demandes.
+
+## Projets open-source
+- Doctum (PHP, documentation d'API)
+- Mail Autodiscover (Rust, image Docker)
+- Outils de sécurité (Rust)
+- phpMyAdmin (PHP)
+- Debian (mainteneur de paquets)
+- Action PR Merge (Rust, GitHub Action)
+
+## Identité
+- Raison sociale : Wdes SAS (WDES SAS)
+- Dirigeant : William Desportes — https://williamdes.eu
+- Siège : Gourin (56110), Bretagne, France
+- SIRET : 82956288300027
+- EUID : FR5601.829562883
+- TVA : FR13829562883
+- EORI : FR82956288300027
+- DUNS : 269610966
+- Email : contact@wdes.eu

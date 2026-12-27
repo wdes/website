@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>Wdes SAS - site web</title>
+		<title>Wdes SAS : open-source, facturation électronique et IA</title>
 		<link>https://wdes.fr/fr/</link>
-		<description>Recent content on Wdes SAS - site web</description>
+		<description>Recent content on Wdes SAS : open-source, facturation électronique et IA</description>
 		<generator>Hugo</generator>
 		<language>fr</language>
 		
@@ -12,20 +12,43 @@
 			<copyright>2014-2026 William Desportes</copyright>
 		
 		
+			<lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
 			<atom:link href="https://wdes.fr/fr/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title></title>
 				<link>https://wdes.fr/fr/app-privacy-policy/</link>
-				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://wdes.fr/fr/app-privacy-policy/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title></title>
 				<link>https://wdes.fr/fr/legal/</link>
-				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://wdes.fr/fr/legal/</guid>
 				<description></description>
+			</item>
+			<item>
+				<title>Facturation électronique : Factur-X, SuperPDP et Chorus Pro</title>
+				<link>https://wdes.fr/fr/services/facturation-electronique/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://wdes.fr/fr/services/facturation-electronique/</guid>
+				<description>&lt;h2 id=&#34;en-bref&#34;&gt;En bref&lt;/h2&gt;&#xA;&lt;p&gt;Wdes SAS met en place la facturation électronique de bout en bout : génération des factures Factur-X, dépôt et suivi sur une plateforme de dématérialisation partenaire (SuperPDP), envoi vers Chorus Pro et contrôle des données d&amp;rsquo;entreprises.&lt;/p&gt;&#xA;&lt;h2 id=&#34;ce-que-nous-prenons-en-charge&#34;&gt;Ce que nous prenons en charge&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Factures Factur-X&lt;/strong&gt; : fichiers PDF/A-3 avec le XML embarqué, profils conformes, ventilation de TVA, références de paiement et avoirs.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;SuperPDP&lt;/strong&gt; : dépôt des factures, suivi des statuts, des événements et des rejets.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Chorus Pro&lt;/strong&gt; : envoi des factures vers la plateforme publique.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Autres documents&lt;/strong&gt; : proformas, bons de commande et autofacturation.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Données d&amp;rsquo;entreprises&lt;/strong&gt; : interrogation des API INSEE et INPI (SIREN/SIRET, statut, adresse) et suivi de l&amp;rsquo;attestation de vigilance URSSAF.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Dolibarr&lt;/strong&gt; : aide à l&amp;rsquo;installation et à la configuration du module de facturation électronique.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;pour-qui-&#34;&gt;Pour qui ?&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Éditeurs de logiciels qui doivent intégrer la facturation électronique à leur produit.&lt;/li&gt;&#xA;&lt;li&gt;Entreprises qui facturent le secteur public via Chorus Pro.&lt;/li&gt;&#xA;&lt;li&gt;Structures qui utilisent Dolibarr et souhaitent activer son module de facturation électronique.&lt;/li&gt;&#xA;&lt;li&gt;Marketplaces et plateformes qui émettent des factures pour leurs vendeurs.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;comment-ça-sintègre-dans-vos-outils&#34;&gt;Comment ça s&amp;rsquo;intègre dans vos outils&lt;/h2&gt;&#xA;&lt;p&gt;Nous partons de votre logiciel existant : application métier, ERP, outil de gestion ou module Dolibarr. Le flux de facturation est branché sur vos données clients et produits, puis testé sur des cas réels avant la mise en production : factures simples, avoirs, rejets de la plateforme, changements de statut.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Maintenance longue durée et modernisation de logiciels</title>
+				<link>https://wdes.fr/fr/services/support-long-terme/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://wdes.fr/fr/services/support-long-terme/</guid>
+				<description>&lt;h2 id=&#34;en-bref&#34;&gt;En bref&lt;/h2&gt;&#xA;&lt;p&gt;Wdes SAS prend en charge la maintenance et la modernisation de logiciels anciens. Nous travaillons par étapes : votre outil continue de fonctionner pendant que nous consolidons le code, les dépendances, les tests et la sécurité.&lt;/p&gt;&#xA;&lt;h2 id=&#34;ce-que-nous-faisons&#34;&gt;Ce que nous faisons&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Mise à niveau progressive&lt;/strong&gt; : reprise du code existant, sans réécriture complète.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Maintenance courante&lt;/strong&gt; : corrections, mises à jour et petites évolutions.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Dépendances et sécurité&lt;/strong&gt; : composants obsolètes, mises à jour, contrôle des droits d&amp;rsquo;accès et correction des failles.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Tests automatisés&lt;/strong&gt; : un filet de sécurité pour vérifier chaque changement avant la mise en production.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Documentation et reprise&lt;/strong&gt; : un code lisible et documenté, qu&amp;rsquo;une autre équipe peut reprendre.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;quels-signes-doivent-vous-alerter-&#34;&gt;Quels signes doivent vous alerter ?&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Des mises à jour repoussées depuis plusieurs mois.&lt;/li&gt;&#xA;&lt;li&gt;Des composants abandonnés ou qui ne reçoivent plus de correctifs de sécurité.&lt;/li&gt;&#xA;&lt;li&gt;Des changements qui cassent des fonctionnalités sans que personne ne s&amp;rsquo;en aperçoive.&lt;/li&gt;&#xA;&lt;li&gt;Une seule personne qui comprend le code.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;notre-approche&#34;&gt;Notre approche&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;État des lieux&lt;/strong&gt; : code, dépendances, tests et sécurité.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Priorisation&lt;/strong&gt; : ce qui doit être traité tout de suite et ce qui peut attendre.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Mise à niveau par lots&lt;/strong&gt; : des étapes courtes, livrées et vérifiées.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Suivi&lt;/strong&gt; : maintenance, mises à jour et évolutions dans la durée.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;Vous gardez la maîtrise de vos choix techniques : nous documentons ce qui est fait et vous transmettons les connaissances nécessaires pour que votre équipe reste autonome.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Paiements et vérification d&#39;identité (KYC/KYB)</title>
+				<link>https://wdes.fr/fr/services/paiements-kyc/</link>
+				<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://wdes.fr/fr/services/paiements-kyc/</guid>
+				<description>&lt;h2 id=&#34;en-bref&#34;&gt;En bref&lt;/h2&gt;&#xA;&lt;p&gt;Wdes SAS intègre les paiements et le contrôle d&amp;rsquo;identité dans votre plateforme : encaissement des clients, cloisonnement des fonds, reversement aux vendeurs et vérification des particuliers (KYC) comme des sociétés (KYB).&lt;/p&gt;&#xA;&lt;h2 id=&#34;ce-que-nous-prenons-en-charge&#34;&gt;Ce que nous prenons en charge&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Prélèvements SEPA&lt;/strong&gt; : encaissement des clients par prélèvement.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Authentification forte (SCA)&lt;/strong&gt; : le parcours d&amp;rsquo;authentification demandé pour les paiements en ligne.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Portefeuilles (wallets)&lt;/strong&gt; : portefeuilles dédiés pour isoler les fonds.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Mouvements de fonds&lt;/strong&gt; : encaissements (payins), reversements (payouts) et virements (bankwire).&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Suivi financier&lt;/strong&gt; : frais, relevés et exports comptables.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Vérification d&amp;rsquo;identité (KYC/KYB)&lt;/strong&gt; : documents, parcours hébergé, dates d&amp;rsquo;expiration et revalidation.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;pour-quels-usages-&#34;&gt;Pour quels usages ?&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Places de marché qui encaissent pour le compte de vendeurs et leur reversent leurs ventes.&lt;/li&gt;&#xA;&lt;li&gt;Plateformes qui doivent vérifier l&amp;rsquo;identité de leurs utilisateurs avant d&amp;rsquo;ouvrir un compte.&lt;/li&gt;&#xA;&lt;li&gt;Entreprises qui prélèvent leurs clients de façon récurrente par prélèvement SEPA.&lt;/li&gt;&#xA;&lt;li&gt;Éditeurs de logiciels qui ajoutent un module de paiement à leur produit.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;notre-approche&#34;&gt;Notre approche&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Cadrage&lt;/strong&gt; : qui paie, qui reçoit, à quel moment, avec quels justificatifs et quels frais.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Intégration&lt;/strong&gt; : API MangoPay, portefeuilles, prélèvements SEPA, authentification forte et parcours KYC/KYB.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Contrôles&lt;/strong&gt; : frais, relevés, exports comptables et suivi des dates d&amp;rsquo;expiration des justificatifs.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Suivi&lt;/strong&gt; : traitement des rejets, relances des documents expirés et ajustements du parcours.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;Vous gardez la maîtrise de vos choix techniques : le code et la documentation du flux restent chez vous, et le prestataire de paiement peut être changé sans repartir de zéro.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>
