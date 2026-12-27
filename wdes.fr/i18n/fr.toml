@@ -207,9 +207,9 @@ step1-text = "Regarder ce qui existe, classer les risques et fixer des objectifs
 step2-title = "Construire"
 step2-text = "Développer ou moderniser par petits lots, vérifiables à chaque étape."
 step3-title = "Fiabiliser"
-step3-text = "Ajouter tests, supervision et documentation pour que le logiciel vive sans nous."
+step3-text = "Ajout de tests, supervision et documentation pour que le logiciel vive sans nous."
 step4-title = "Résultat"
-step4-text = "Un outil assaini, une équipe autonome et des dépenses tenues."
+step4-text = "Un outil assaini, une équipe autonome et un budget maîtrisé."
 
 [audit]
 card-eyebrow = "Exemple d'état des lieux"

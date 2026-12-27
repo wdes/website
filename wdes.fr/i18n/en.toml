@@ -207,9 +207,9 @@ step1-text = "Look at what exists, rank risks and set clear goals."
 step2-title = "Build"
 step2-text = "Develop or modernise in small batches, verifiable at every step."
 step3-title = "Harden"
-step3-text = "Add tests, monitoring and documentation so the software lives without us."
+step3-text = "Adding tests, monitoring and documentation so the software lives without us."
 step4-title = "Outcome"
-step4-text = "A healthier tool, an autonomous team and controlled spending."
+step4-text = "A healthier tool, an autonomous team and a controlled budget."
 
 [audit]
 card-eyebrow = "Sample assessment"
