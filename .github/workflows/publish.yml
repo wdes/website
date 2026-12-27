@@ -16,7 +16,8 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
+              # v7.0.1 - 3d3c42e5aac5ba805825da76410c181273ba90b1
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
               with:
                 # Fetch all branches to have gh-pages too
                 fetch-depth: 0
@@ -24,8 +25,8 @@ jobs:
                 # Already the default value, but so you understand the push command will have creds
                 persist-credentials: true
             - name: Import GPG key
-              # v6.1.0 - 01dd5d3ca463c7f10f7f4f7b4f177225ac661ee4
-              uses: crazy-max/ghaction-import-gpg@01dd5d3ca463c7f10f7f4f7b4f177225ac661ee4
+              # v7.1.0 - a5df6135843fedd691afbe38f541d68ee155b7fb
+              uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb
               with:
                   gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
                   passphrase: ${{ secrets.GPG_PASSPHRASE }}
