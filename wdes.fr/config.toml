@@ -8,12 +8,12 @@ disableKinds = ["taxonomy"]
 
 [languages]
   [languages.en]
-    title = "Wdes SAS website"
+    title = "Wdes SAS: open-source, e-invoicing and AI consulting"
     weight = 2
     locale = "en"
     label = "English"
   [languages.fr]
-    title = "Wdes SAS - site web"
+    title = "Wdes SAS : open-source, facturation électronique et IA"
     weight = 1
     locale = "fr"
     label = "Français"
