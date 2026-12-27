@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="theme-color" content="#1e3fbf">
 
     <title>{{ .Language.Title }}</title>
     <meta name="description" content="{{ i18n "index-page.desc" }}">
-    <meta name="keywords" content="{{ (delimit .Keywords ",") | default .Site.Params.keywords }}">
     <meta name="author" content="William Desportes">
     <link rel="canonical" href="{{ .Permalink }}">
     {{ range .AllTranslations }}
@@ -16,19 +16,22 @@
     <link rel="alternate" hreflang="x-default" href="{{ .Site.BaseURL }}fr/">
     <!--sse-->
     {{ $ogLocale := dict "fr" "fr_FR" "en" "en_US" }}
-    <meta name="twitter:card" content="summary" />
+    {{ $shareURL := printf "%sassets/img/share-%s.png" .Site.BaseURL .Lang }}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@wdesfr" />
     <meta name="twitter:title" content="{{ .Language.Title }}" />
     <meta name="twitter:description" content="{{ i18n "index-page.desc" }}" />
-    <meta name="twitter:image" content="{{ .Site.BaseURL }}assets/logo/wdes_1024x1024.png" />
+    <meta name="twitter:image" content="{{ $shareURL }}" />
+    <meta name="twitter:image:alt" content="{{ i18n "index-page.image-alt" }}" />
     <meta name="p:domain_verify" content="4e98cb9abc0163d6ebb1b57e90fc35e3" />
     <meta property="og:site_name" content="Wdes SAS" />
     <meta property="og:title" content="{{ .Language.Title }}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ .Permalink }}" />
-    <meta property="og:image" content="{{ .Site.BaseURL }}assets/logo/wdes_1024x1024.png" />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="1024" />
+    <meta property="og:image" content="{{ $shareURL }}" />
+    <meta property="og:image:alt" content="{{ i18n "index-page.image-alt" }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:description" content="{{ i18n "index-page.desc" }}" />
     <meta property="og:locale" content="{{ index $ogLocale .Lang }}" />
     {{ range .Translations }}
@@ -39,6 +42,27 @@
     {{ $siteID := printf "%s#website" .Site.BaseURL }}
     {{ $personID := "https://williamdes.eu/#person" }}
     {{ $logoURL := printf "%sassets/logo/wdes_1024x1024.png" .Site.BaseURL }}
+    {{ $serviceKeys := slice "ai" "dev" "einvoicing" "payments" "verification" "lts" "infra" "audit" "team" }}
+    {{ $serviceItems := slice }}
+    {{ range $serviceKeys }}
+      {{ $serviceItems = $serviceItems | append (dict
+          "@type" "Service"
+          "@id" (printf "%s#service-%s" $.Permalink .)
+          "name" (i18n (printf "services.%s.title" .))
+          "description" (i18n (printf "services.%s.content" .))
+          "provider" (dict "@id" $orgID)
+          "areaServed" (dict "@type" "Country" "name" "France")) }}
+    {{ end }}
+    {{ $faqKeys := slice "invoicing" "payments" "api" "fullstack" "infra" "security" "verification" }}
+    {{ $questions := slice }}
+    {{ range $faqKeys }}
+      {{ $questions = $questions | append (dict
+          "@type" "Question"
+          "name" (i18n (printf "situations.%s.title" .))
+          "acceptedAnswer" (dict
+              "@type" "Answer"
+              "text" (i18n (printf "situations.%s.content" .)))) }}
+    {{ end }}
     <script type="application/ld+json">
     {{- $org := dict
         "@type" "ProfessionalService"
@@ -89,10 +113,13 @@
                 "https://gitlab.com/williamdes"
                 "https://www.linkedin.com/in/williamdes/"))
         "knowsAbout" (slice
-            "PHP" "Rust" "TypeScript" "JavaScript" "Vue.js" "Angular" "Node.js"
-            "Debian Packaging" "Docker" "PostgreSQL" "Git"
+            "PHP" "Laravel" "Rust" "TypeScript" "JavaScript" "Vue.js" "Angular" "React Native" "Node.js"
+            "REST APIs" "OpenAPI" "Debian Packaging" "Docker" "PostgreSQL" "Git"
             "Long-Term Software Support" "Code Modernization" "Open Source Maintenance"
             "AI Engineering" "AI Quality Assurance" "Prompt Engineering"
+            "Electronic Invoicing" "Factur-X" "SuperPDP" "Chorus Pro"
+            "MangoPay" "SEPA" "KYC"
+            "AWS" "OVHcloud" "Sentry"
             "DevOps" "Infrastructure as Code" "GitHub Actions")
         "knowsLanguage" (slice "fr" "en")
         "sameAs" (slice
@@ -101,6 +128,10 @@
             .Site.Params.links.twitter
             .Site.Params.links.linkedin
             .Site.Params.links.companyOfficialRegistryUrl)
+        "hasOfferCatalog" (dict
+            "@type" "OfferCatalog"
+            "name" (i18n "services.eyebrow")
+            "itemListElement" $serviceItems)
     -}}
     {{- $website := dict
         "@type" "WebSite"
@@ -117,11 +148,20 @@
         "name" .Language.Title
         "description" (i18n "index-page.desc")
         "inLanguage" .Lang
+        "datePublished" (.Date.Format "2006-01-02")
+        "dateModified" (.Lastmod.Format "2006-01-02")
         "isPartOf" (dict "@id" $siteID)
         "about" (dict "@id" $orgID)
         "primaryImageOfPage" (dict "@type" "ImageObject" "url" $logoURL)
     -}}
-    {{- $graph := dict "@context" "https://schema.org" "@graph" (slice $org $website $webpage) -}}
+    {{- $faq := dict
+        "@type" "FAQPage"
+        "@id" (printf "%s#faq" .Permalink)
+        "url" .Permalink
+        "inLanguage" .Lang
+        "mainEntity" $questions
+    -}}
+    {{- $graph := dict "@context" "https://schema.org" "@graph" (slice $org $website $webpage $faq) -}}
     {{ $graph | jsonify (dict "indent" "  ") | safeJS }}
     </script>
     <!--/sse-->
@@ -129,45 +169,15 @@
     <link href="{{ .Site.BaseURL }}assets/logo/wdes_48x48.png" rel="icon">
     <link href="{{ .Site.BaseURL }}assets/logo/wdes_96x96.png" rel="apple-touch-icon">
     <link href="{{ .Site.BaseURL }}favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <script>document.documentElement.classList.add('js');</script>
 
-    <!-- Vendor CSS Files -->
-    {{ $options := (dict "targetPath" "assets/vendor/bootstrap/css/bootstrap.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
-    {{ $bootstrapStyle := resources.Get "vendor/bootstrap/scss/bootstrap.scss"
-        | resources.ExecuteAsTemplate "vendor/bootstrap/scss/bootstrap.scss" .
-        | css.Sass $options
-        | fingerprint "sha512" }}
-    <link href="{{ $bootstrapStyle.Permalink }}" rel="stylesheet" integrity="{{ $bootstrapStyle.Data.Integrity }}" crossorigin="anonymous">
-    <link rel="preload" href="{{ $bootstrapStyle.Permalink }}" as="style" integrity="{{ $bootstrapStyle.Data.Integrity }}" crossorigin="anonymous">
-    {{ $options := (dict "targetPath" "assets/vendor/aos/aos.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
-    {{ $aosStyle := resources.Get "vendor/aos/sass/aos.scss"
-        | resources.ExecuteAsTemplate "vendor/aos/sass/aos.scss" .
-        | css.Sass $options
-        | fingerprint "sha512" }}
-    <link href="{{ $aosStyle.Permalink }}" rel="stylesheet" integrity="{{ $aosStyle.Data.Integrity }}" crossorigin="anonymous">
-    <link rel="preload" href="{{ $aosStyle.Permalink }}" as="style" integrity="{{ $aosStyle.Data.Integrity }}" crossorigin="anonymous">
-
-    <!-- Template Main CSS File -->
+    <!-- Main CSS File -->
     {{ $options := (dict "targetPath" "assets/css/style.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
     {{ $mainStyle := resources.Get "css/style.scss"
         | resources.ExecuteAsTemplate "css/style.scss" .
         | css.Sass $options
         | fingerprint "sha512" }}
     <link href="{{ $mainStyle.Permalink }}" rel="stylesheet" integrity="{{ $mainStyle.Data.Integrity }}" crossorigin="anonymous">
-    <link rel="preload" href="{{ $mainStyle.Permalink }}" as="style" integrity="{{ $mainStyle.Data.Integrity }}" crossorigin="anonymous">
-
-    {{ $options := (dict "targetPath" "assets/vendor/MaterialDesignIcons/css/materialdesignicons.min.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
-    {{ $mdiStyle := resources.Get "vendor/MaterialDesignIcons/scss/materialdesignicons.scss"
-        | resources.ExecuteAsTemplate "vendor/MaterialDesignIcons/scss/materialdesignicons.scss" .
-        | css.Sass $options
-        | fingerprint "sha512" }}
-    <link href="{{ $mdiStyle.Permalink }}" rel="stylesheet" integrity="{{ $mdiStyle.Data.Integrity }}" crossorigin="anonymous">
-
-    {{ $options := (dict "targetPath" "assets/vendor/font-mfizz/css/font-mfizz.min.css" "outputStyle" "compressed" "enableSourceMap" true "sourceMapIncludeSources" true) }}
-    {{ $fontMizzStyle := resources.Get "vendor/font-mfizz/font-mfizz.scss"
-        | resources.ExecuteAsTemplate "vendor/font-mfizz/font-mfizz.scss" .
-        | css.Sass $options
-        | fingerprint "sha512" }}
-    <link href="{{ $fontMizzStyle.Permalink }}" rel="stylesheet" integrity="{{ $fontMizzStyle.Data.Integrity }}" crossorigin="anonymous">
     <!-- Matomo -->
     <script>
     var _paq = window._paq = window._paq || [];
@@ -183,397 +193,668 @@
     </script>
     <noscript><p><img src="//analytics.wdes.eu/matomo.php?idsite=2&amp;rec=1" style="border:0;" alt="" /></p></noscript>
     <!-- End Matomo Code -->
-  <!-- =======================================================
-  * Template Name: Squadfree - v4.0.1
-  * Template URL: https://bootstrapmade.com/squadfree-free-bootstrap-template-creative/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
-<body>
+<body class="page-home">
+
+  <a class="skip-link" href="#main">{{ i18n "hidden.skip-to-content" }}</a>
 
   <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top header-transparent">
-    <div class="container d-flex align-items-center justify-content-between">
+  <header class="site-header" id="header">
+    <div class="container">
+      <a class="brand" href="{{ "/" | relLangURL }}#top" aria-label="Wdes SAS">
+        <span class="brand-name">Wdes SAS</span>
+      </a>
 
-      <div class="logo">
-        <h1 class="text-light"><a href="{{ "/" | relLangURL }}"><span>Wdes</span></a></h1>
+      <nav class="site-nav" id="site-nav" aria-label="{{ i18n "menu.nav-label" }}">
+        <a class="nav-link" href="#top">{{ i18n "menu.home" }}</a>
+        <a class="nav-link" href="#services">{{ i18n "menu.services" }}</a>
+        <a class="nav-link" href="#projects">{{ i18n "menu.projects" }}</a>
+        <a class="nav-link" href="#about">{{ i18n "menu.about" }}</a>
+        <a class="nav-link" href="#contact">{{ i18n "menu.contact" }}</a>
+        <!--sse--><a class="btn btn-brand nav-cta" href="{{ .Site.Params.links.mailto }}">{{ i18n "menu.cta" }}</a><!--/sse-->
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="{{ i18n "hidden.lang-switch" }}">
+          {{- range $i, $t := .AllTranslations }}
+            {{- if $i }}<span class="lang-sep" aria-hidden="true">/</span>{{ end }}
+            {{- if eq $t.Lang $.Lang }}
+              <span class="lang-current" aria-current="true">{{ upper $t.Language.Lang }}</span>
+            {{- else }}
+              <a href="{{ $t.Permalink }}" title="{{ i18n "hidden.lang-switch" }}">{{ upper $t.Language.Lang }}</a>
+            {{- end }}
+          {{- end }}
+        </div>
+        <!--sse--><a class="btn header-cta" href="{{ .Site.Params.links.mailto }}">{{ i18n "menu.cta" }}</a><!--/sse-->
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{{ i18n "hidden.toggle-menu" }}">
+          <span class="icon-menu">{{ partial "icon.html" "menu" }}</span>
+          <span class="icon-close">{{ partial "icon.html" "close" }}</span>
+        </button>
       </div>
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="#hero">{{ i18n "menu.home" }}</a></li>
-          <li><a class="nav-link scrollto" href="#about">{{ i18n "menu.about" }}</a></li>
-          <li><a class="nav-link scrollto" href="#services">{{ i18n "menu.services" }}</a></li>
-          <li><a class="nav-link scrollto" href="#projects">{{ i18n "menu.projects" }}</a></li>
-          <li><a class="nav-link scrollto" href="#contact">{{ i18n "menu.contact" }}</a></li>
-          {{ range .Translations }}
-          <li><a href="{{ .Permalink }}" class="nav-link lang-switch" title="{{ i18n "hidden.lang-switch" }}"><i class="mdi mdi-translate"></i> {{ i18n "hidden.lang-switch" }}</a></li>
-          {{ end }}
-        </ul>
-        {{ range .Translations }}
-        <a href="{{ .Permalink }}" class="lang-switch-mobile" title="{{ i18n "hidden.lang-switch" }}" aria-label="{{ i18n "hidden.lang-switch" }}"><i class="mdi mdi-translate"></i><span class="lang-switch-mobile-label">{{ i18n "hidden.lang-switch" }}</span></a>
-        {{ end }}
-        <i class="mdi mdi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
     </div>
   </header><!-- End Header -->
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero">
-    <div class="hero-container" data-aos="zoom-in" data-aos-duration="1000">
-      <h1>{{ i18n "head.title" }}</h1>
-      <h2><span class="typed" data-typed-items="{{ i18n "head.typed-strings" }}"></span></h2>
-      <div class="hero-cta mt-4">
-        <a href="#contact" class="btn-get-started scrollto">{{ i18n "contact.cta" }} <i class="mdi mdi-arrow-right"></i></a>
-        <a href="#projects" class="btn-projects scrollto">{{ i18n "menu.projects" }} <i class="mdi mdi-chevron-double-down"></i></a>
-      </div>
-    </div>
-  </section><!-- End Hero -->
-
   <main id="main">
 
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
+    <!-- ======= Hero ======= -->
+    <section class="hero" id="top">
       <div class="container">
+        <div class="row row-hero">
+          <div class="col-12 col-hero-copy hero-copy">
+            <h1>{{ i18n "hero.title-line1" }}<br><span class="accent">{{ i18n "hero.title-line2" }}</span></h1>
+            <p class="hero-lead">{{ i18n "hero.lead" }}</p>
+            <div class="hero-actions">
+              <!--sse--><a class="btn btn-accent" href="{{ .Site.Params.links.mailto }}">{{ i18n "hero.cta-primary" }} {{ partial "icon.html" "arrow-right" }}</a><!--/sse-->
+              <a class="btn btn-outline-light" href="#services">{{ i18n "hero.cta-secondary" }}</a>
+            </div>
+            <ul class="hero-meta">
+              <li>{{ partial "icon.html" "map-pin" }} {{ i18n "hero.meta-location" }}</li>
+              <li>{{ partial "icon.html" "sparkles" }} {{ i18n "hero.meta-focus" }}</li>
+            </ul>
+          </div>
 
-        <div class="section-title" data-aos="fade-up">
-          <h2>{{ i18n "about.header" }}</h2>
-        </div>
-
-        <div class="row justify-content-center">
-          <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
-            <p class="about-text text-center">{{ i18n "about.content" | safeHTML }}</p>
+          <div class="col-12 col-hero-visual">
+            <div class="hero-visual" aria-hidden="true">
+            <div class="mission-card">
+              <div class="mission-head">
+                <span class="mission-dots"><i></i><i></i><i></i></span>
+                <span class="mission-title">wdes — {{ i18n "hero.visual-title" }}</span>
+              </div>
+              <div class="mission-body">
+                <span class="mission-status">{{ i18n "hero.visual-status" }}</span>
+                <div class="mission-row">
+                  <span>{{ i18n "hero.visual-row1" }}</span>
+                  <span class="check">{{ partial "icon.html" "check" }}</span>
+                </div>
+                <div class="mission-row">
+                  <span>{{ i18n "hero.visual-row2" }}</span>
+                  <span class="check">{{ partial "icon.html" "check" }}</span>
+                </div>
+                <div class="mission-row">
+                  <span>{{ i18n "hero.visual-row3" }}</span>
+                  <span class="check">{{ partial "icon.html" "check" }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="float-chip float-chip--white"><strong>12</strong><span>{{ i18n "numbers.years" }}</span></div>
+          </div>
           </div>
         </div>
-
       </div>
-    </section><!-- End About Section -->
+    </section><!-- End Hero -->
 
-    <!-- ======= Tech Stack Section ======= -->
-    <section id="tech" class="tech-stack section-bg">
+    <!-- ======= Ecosystem strip ======= -->
+    <section class="ecosystem">
       <div class="container">
-        <div class="section-title" data-aos="fade-up">
-          <h2>{{ i18n "tech.header" }}</h2>
-        </div>
-        <div class="row justify-content-center tech-icons" data-aos="fade-up" data-aos-delay="100">
-          <div class="col-auto tech-icon" title="Rust"><i class="icon-rust"></i><span>Rust</span></div>
-          <div class="col-auto tech-icon" title="PHP"><i class="icon-php"></i><span>PHP</span></div>
-          <div class="col-auto tech-icon" title="TypeScript"><i class="icon-javascript-alt"></i><span>TypeScript</span></div>
-          <div class="col-auto tech-icon" title="Docker"><i class="icon-docker"></i><span>Docker</span></div>
-          <div class="col-auto tech-icon" title="Debian"><i class="icon-debian"></i><span>Debian</span></div>
-          <div class="col-auto tech-icon" title="Vue.js"><i class="mdi mdi-vuejs"></i><span>Vue.js</span></div>
-          <div class="col-auto tech-icon" title="Angular"><i class="icon-angular"></i><span>Angular</span></div>
-          <div class="col-auto tech-icon" title="PostgreSQL"><i class="icon-postgres"></i><span>PostgreSQL</span></div>
-          <div class="col-auto tech-icon" title="Git"><i class="icon-git"></i><span>Git</span></div>
-          <div class="col-auto tech-icon" title="Shell"><i class="icon-shell"></i><span>Shell</span></div>
+        <p class="ecosystem-label">{{ i18n "ecosystem.eyebrow" }}</p>
+        <ul class="row row-logos logo-strip">
+          <li class="col-6 col-md-4 col-lg-2"><div class="logo-tile"><span class="logo-mark">D</span>Debian</div></li>
+          <li class="col-6 col-md-4 col-lg-2"><div class="logo-tile"><span class="logo-mark">pA</span>phpMyAdmin</div></li>
+          <li class="col-6 col-md-4 col-lg-2"><div class="logo-tile"><span class="logo-mark">Do</span>Doctum</div></li>
+          <li class="col-6 col-md-4 col-lg-2"><div class="logo-tile"><span class="logo-mark">GH</span>GitHub</div></li>
+          <li class="col-6 col-md-4 col-lg-2"><div class="logo-tile"><span class="logo-mark">GL</span>GitLab</div></li>
+          <li class="col-6 col-md-4 col-lg-2"><div class="logo-tile"><span class="logo-mark">Rs</span>Rust</div></li>
+        </ul>
+      </div>
+    </section><!-- End Ecosystem strip -->
+
+    <!-- ======= Stats ======= -->
+    <section class="section stats" id="stats">
+      <div class="container">
+        <div class="row row-bento">
+          <div class="col-12 col-bento-lead">
+            <article class="bento-lead reveal">
+              <div>
+                <p class="eyebrow">{{ i18n "stats.eyebrow" }}</p>
+                <h2>{{ i18n "stats.title" }}</h2>
+                <p>{{ i18n "stats.content" }}</p>
+              </div>
+              <a class="link-arrow link-arrow--light" href="#projects">{{ i18n "stats.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+            </article>
+          </div>
+          <div class="col-12 col-bento-side bento-side">
+            <div class="row row-numbers bento-numbers reveal">
+              <div class="col-6"><div class="number-tile"><strong>12</strong><span>{{ i18n "numbers.years" }}</span></div></div>
+              <div class="col-6"><div class="number-tile"><strong>80</strong><span>{{ i18n "numbers.repos" }}</span></div></div>
+            </div>
+            <article class="bento-proof reveal">
+              <div class="proof-number">
+                <strong>12</strong>
+                <span>{{ i18n "stats.proof-label" }}</span>
+              </div>
+              <div>
+                <h3>{{ i18n "stats.proof-title" }}</h3>
+                <p>{{ i18n "stats.proof-content" }}</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
-    </section><!-- End Tech Stack Section -->
+    </section><!-- End Stats -->
 
-    <!-- ======= Services Section ======= -->
-    <section id="services" class="services section-bg">
+    <!-- ======= Problem ======= -->
+    <section class="section problem" id="problem">
       <div class="container">
-
-        <div class="section-title" data-aos="fade-up">
-          <h2>{{ i18n "services.header" }}</h2>
-          <p>{{ i18n "services.content" }}</p>
+        <div class="row row-problem">
+          <div class="col-12 col-problem-head problem-head reveal">
+            <p class="eyebrow">{{ i18n "problem.eyebrow" }}</p>
+            <h2>{{ i18n "problem.title" }}</h2>
+          </div>
+          <div class="col-12 col-problem-rows problem-rows">
+            <article class="problem-row reveal">
+              <div class="row row-problem-item">
+                <h3 class="col-12 col-problem-title">{{ i18n "problem.row1-title" }}</h3>
+                <p class="col-12 col-problem-text">{{ i18n "problem.row1-text" }}</p>
+              </div>
+            </article>
+            <article class="problem-row reveal">
+              <div class="row row-problem-item">
+                <h3 class="col-12 col-problem-title">{{ i18n "problem.row2-title" }}</h3>
+                <p class="col-12 col-problem-text">{{ i18n "problem.row2-text" }}</p>
+              </div>
+            </article>
+            <article class="problem-row reveal">
+              <div class="row row-problem-item">
+                <h3 class="col-12 col-problem-title">{{ i18n "problem.row3-title" }}</h3>
+                <p class="col-12 col-problem-text">{{ i18n "problem.row3-text" }}</p>
+              </div>
+            </article>
+          </div>
         </div>
-
-        <div class="row">
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box" data-aos="zoom-in" data-aos-delay="100">
-              <div class="icon"><i class="mdi mdi-head-lightbulb-outline"></i></div>
-              <h4 class="title"><a href="#contact">{{ i18n "services.ai.title" }}</a></h4>
-              <p class="description">{{ i18n "services.ai.content" }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box" data-aos="zoom-in" data-aos-delay="200">
-              <div class="icon"><i class="mdi mdi-code-braces"></i></div>
-              <h4 class="title"><a href="#contact">{{ i18n "services.dev.title" }}</a></h4>
-              <p class="description">{{ i18n "services.dev.content" }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box" data-aos="zoom-in" data-aos-delay="300">
-              <div class="icon"><i class="mdi mdi-update"></i></div>
-              <h4 class="title"><a href="#contact">{{ i18n "services.lts.title" }}</a></h4>
-              <p class="description">{{ i18n "services.lts.content" }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box" data-aos="zoom-in" data-aos-delay="400">
-              <div class="icon"><i class="mdi mdi-server-network"></i></div>
-              <h4 class="title"><a href="#contact">{{ i18n "services.infra.title" }}</a></h4>
-              <p class="description">{{ i18n "services.infra.content" }}</p>
-            </div>
-          </div>
-
-        </div>
-
       </div>
-    </section><!-- End Services Section -->
+    </section><!-- End Problem -->
 
-    <!-- ======= Counts Section ======= -->
-    <section id="counts" class="counts">
+    <!-- ======= Principles ======= -->
+    <section class="section section--dark principles" id="principles">
       <div class="container">
+        <div class="section-head">
+          <h2>{{ i18n "principles.title" }}</h2>
+          <p class="section-lead">{{ i18n "principles.content" }}</p>
+        </div>
+        <div class="row row-principles">
+          <div class="col-12 col-md-6 col-xl-3"><article class="principle reveal">
+            <h3>{{ i18n "principles.reliable-title" }}</h3>
+            <p>{{ i18n "principles.reliable-text" }}</p>
+          </article></div>
+          <div class="col-12 col-md-6 col-xl-3"><article class="principle reveal">
+            <h3>{{ i18n "principles.maintainable-title" }}</h3>
+            <p>{{ i18n "principles.maintainable-text" }}</p>
+          </article></div>
+          <div class="col-12 col-md-6 col-xl-3"><article class="principle reveal">
+            <h3>{{ i18n "principles.open-title" }}</h3>
+            <p>{{ i18n "principles.open-text" }}</p>
+          </article></div>
+          <div class="col-12 col-md-6 col-xl-3"><article class="principle reveal">
+            <h3>{{ i18n "principles.augmented-title" }}</h3>
+            <p>{{ i18n "principles.augmented-text" }}</p>
+          </article></div>
+        </div>
+      </div>
+    </section><!-- End Principles -->
 
-        <div class="row no-gutters">
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch">
-            <div class="count-box" data-aos="fade-up" data-aos-delay="100">
-              <i class="mdi mdi-star"></i>
-              <span data-purecounter-start="0" data-purecounter-end="750" data-purecounter-duration="2" class="purecounter"></span>
-              <p><strong>{{ i18n "numbers.stars" }}</strong></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch">
-            <div class="count-box" data-aos="fade-up" data-aos-delay="200">
-              <i class="mdi mdi-calendar-clock"></i>
-              <span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>{{ i18n "numbers.years" }}</strong></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch">
-            <div class="count-box" data-aos="fade-up" data-aos-delay="300">
-              <i class="mdi mdi-flash"></i>
-              <span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>{{ i18n "numbers.actions" }}</strong></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch">
-            <div class="count-box" data-aos="fade-up" data-aos-delay="400">
-              <i class="mdi mdi-source-repository-multiple"></i>
-              <span data-purecounter-start="0" data-purecounter-end="80" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>{{ i18n "numbers.repos" }}</strong></p>
-            </div>
-          </div>
-
+    <!-- ======= Services ======= -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{{ i18n "services.eyebrow" }}</p>
+          <h2>{{ i18n "services.title" }}</h2>
+          <p class="section-lead">{{ i18n "services.content" }}</p>
         </div>
 
+        <div class="row row-modules">
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "sparkles" }}</span>
+            <h3>{{ i18n "services.ai.title" }}</h3>
+            <p>{{ i18n "services.ai.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "code" }}</span>
+            <h3>{{ i18n "services.dev.title" }}</h3>
+            <p>{{ i18n "services.dev.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "doc" }}</span>
+            <h3>{{ i18n "services.einvoicing.title" }}</h3>
+            <p>{{ i18n "services.einvoicing.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "card" }}</span>
+            <h3>{{ i18n "services.payments.title" }}</h3>
+            <p>{{ i18n "services.payments.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "search" }}</span>
+            <h3>{{ i18n "services.verification.title" }}</h3>
+            <p>{{ i18n "services.verification.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "refresh" }}</span>
+            <h3>{{ i18n "services.lts.title" }}</h3>
+            <p>{{ i18n "services.lts.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "server" }}</span>
+            <h3>{{ i18n "services.infra.title" }}</h3>
+            <p>{{ i18n "services.infra.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "shield" }}</span>
+            <h3>{{ i18n "services.audit.title" }}</h3>
+            <p>{{ i18n "services.audit.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "users" }}</span>
+            <h3>{{ i18n "services.team.title" }}</h3>
+            <p>{{ i18n "services.team.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+
+          <div class="col-12"><article class="module-card module-card--dashed reveal">
+            <h3>{{ i18n "services.custom-title.title" }}</h3>
+            <p>{{ i18n "services.custom-title.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "services.custom-title.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+        </div>
+
+        <div class="stack reveal">
+          <p class="stack-title">{{ i18n "services.stack-title" }}</p>
+          <ul class="stack-list">
+            <li class="stack-chip">PHP / Laravel</li>
+            <li class="stack-chip">Rust</li>
+            <li class="stack-chip">TypeScript</li>
+            <li class="stack-chip">Angular</li>
+            <li class="stack-chip">React Native</li>
+            <li class="stack-chip">OpenAPI</li>
+            <li class="stack-chip">AWS</li>
+            <li class="stack-chip">OVH</li>
+            <li class="stack-chip">Docker</li>
+            <li class="stack-chip">Sentry</li>
+            <li class="stack-chip">Factur-X</li>
+            <li class="stack-chip">SuperPDP</li>
+            <li class="stack-chip">Chorus Pro</li>
+            <li class="stack-chip">MangoPay</li>
+            <li class="stack-chip">Dolibarr</li>
+            <li class="stack-chip">INSEE / INPI</li>
+            <li class="stack-chip">URSSAF</li>
+          </ul>
+        </div>
       </div>
-    </section><!-- End Counts Section -->
+    </section><!-- End Services -->
 
-    <!-- ======= Featured Projects Section ======= -->
-    <section id="projects" class="projects">
+
+    <!-- ======= Situations ======= -->
+    <section class="section situations" id="situations">
       <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{{ i18n "situations.eyebrow" }}</p>
+          <h2>{{ i18n "situations.title" }}</h2>
+          <p class="section-lead">{{ i18n "situations.content" }}</p>
+        </div>
 
-        <div class="section-title" data-aos="fade-up">
+        <div class="row row-situations">
+          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
+            <span class="situation-tag">{{ i18n "situations.invoicing.tag" }}</span>
+            <h3>{{ i18n "situations.invoicing.title" }}</h3>
+            <p>{{ i18n "situations.invoicing.content" }}</p>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
+            <span class="situation-tag">{{ i18n "situations.payments.tag" }}</span>
+            <h3>{{ i18n "situations.payments.title" }}</h3>
+            <p>{{ i18n "situations.payments.content" }}</p>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
+            <span class="situation-tag">{{ i18n "situations.api.tag" }}</span>
+            <h3>{{ i18n "situations.api.title" }}</h3>
+            <p>{{ i18n "situations.api.content" }}</p>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
+            <span class="situation-tag">{{ i18n "situations.fullstack.tag" }}</span>
+            <h3>{{ i18n "situations.fullstack.title" }}</h3>
+            <p>{{ i18n "situations.fullstack.content" }}</p>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
+            <span class="situation-tag">{{ i18n "situations.infra.tag" }}</span>
+            <h3>{{ i18n "situations.infra.title" }}</h3>
+            <p>{{ i18n "situations.infra.content" }}</p>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
+            <span class="situation-tag">{{ i18n "situations.security.tag" }}</span>
+            <h3>{{ i18n "situations.security.title" }}</h3>
+            <p>{{ i18n "situations.security.content" }}</p>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
+            <span class="situation-tag">{{ i18n "situations.verification.tag" }}</span>
+            <h3>{{ i18n "situations.verification.title" }}</h3>
+            <p>{{ i18n "situations.verification.content" }}</p>
+          </article></div>
+
+          <div class="col-12 col-md-6 col-xl-8"><article class="situation-card situation-card--dashed reveal">
+            <h3>{{ i18n "situations.custom.title" }}</h3>
+            <p>{{ i18n "situations.custom.content" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "situations.custom.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+        </div>
+      </div>
+    </section><!-- End Situations -->
+
+    <!-- ======= Method ======= -->
+    <section class="section section--lavender method" id="method">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{{ i18n "method.eyebrow" }}</p>
+          <h2>{{ i18n "method.title" }}</h2>
+        </div>
+
+        <div class="steps">
+        <ol class="row row-steps">
+          <li class="col-12 col-md-6 col-xl-3">
+            <div class="step reveal">
+              <span class="step-num">1</span>
+              <h3>{{ i18n "method.step1-title" }}</h3>
+              <p>{{ i18n "method.step1-text" }}</p>
+            </div>
+          </li>
+          <li class="col-12 col-md-6 col-xl-3">
+            <div class="step reveal">
+              <span class="step-num">2</span>
+              <h3>{{ i18n "method.step2-title" }}</h3>
+              <p>{{ i18n "method.step2-text" }}</p>
+            </div>
+          </li>
+          <li class="col-12 col-md-6 col-xl-3">
+            <div class="step reveal">
+              <span class="step-num">3</span>
+              <h3>{{ i18n "method.step3-title" }}</h3>
+              <p>{{ i18n "method.step3-text" }}</p>
+            </div>
+          </li>
+          <li class="col-12 col-md-6 col-xl-3">
+            <div class="step step--result reveal">
+              <span class="step-num">{{ partial "icon.html" "check" }}</span>
+              <h3>{{ i18n "method.step4-title" }}</h3>
+              <p>{{ i18n "method.step4-text" }}</p>
+            </div>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section><!-- End Method -->
+
+    <!-- ======= Projects ======= -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{{ i18n "projects.eyebrow" }}</p>
           <h2>{{ i18n "projects.header" }}</h2>
-          <p>{{ i18n "projects.content" }}</p>
+          <p class="section-lead">{{ i18n "projects.content" }}</p>
         </div>
 
-        <div class="row">
-
-          <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-right" data-aos-delay="100">
-            <div class="project-card">
-              <div class="project-card-header">
-                <h4>{{ i18n "projects.doctum.title" }}</h4>
-                <div class="project-badges">
-                  <span class="badge-lang">{{ i18n "projects.doctum.lang" }}</span>
-                  <span class="badge-stars"><i class="mdi mdi-star"></i> 351</span>
-                </div>
-              </div>
-              <p>{{ i18n "projects.doctum.desc" | safeHTML }}</p>
-              <a href="{{ i18n "projects.doctum.url" }}" target="_blank" rel="noopener" class="project-link">
-                <i class="mdi mdi-github"></i> GitHub <i class="mdi mdi-open-in-new"></i>
-              </a>
+        <div class="row row-projects">
+          <div class="col-12 col-md-6 col-xl-4"><article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-icon">{{ partial "icon.html" "doc" }}</span>
+              <span class="project-meta">
+                <span class="project-badge">{{ i18n "projects.doctum.lang" }}</span>
+                <span class="project-stars">{{ partial "icon.html" "star" }} 363</span>
+              </span>
             </div>
-          </div>
+            <h3>{{ i18n "projects.doctum.title" }}</h3>
+            <p>{{ i18n "projects.doctum.desc" | safeHTML }}</p>
+            <a class="link-arrow" href="{{ i18n "projects.doctum.url" }}" target="_blank" rel="noopener">{{ i18n "projects.link" }} {{ partial "icon.html" "external" }}</a>
+          </article></div>
 
-          <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-left" data-aos-delay="100">
-            <div class="project-card">
-              <div class="project-card-header">
-                <h4>{{ i18n "projects.phpmyadmin.title" }}</h4>
-                <div class="project-badges">
-                  <span class="badge-lang">{{ i18n "projects.phpmyadmin.lang" }}</span>
-                </div>
-              </div>
-              <p>{{ i18n "projects.phpmyadmin.desc" | safeHTML }}</p>
-              <a href="{{ i18n "projects.phpmyadmin.url" }}" target="_blank" rel="noopener" class="project-link">
-                <i class="mdi mdi-web"></i> phpmyadmin.net <i class="mdi mdi-open-in-new"></i>
-              </a>
+          <div class="col-12 col-md-6 col-xl-4"><article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-icon">{{ partial "icon.html" "mail" }}</span>
+              <span class="project-meta">
+                <span class="project-badge">{{ i18n "projects.mail-autodiscover.lang" }}</span>
+                <span class="project-stars">{{ partial "icon.html" "star" }} 29</span>
+              </span>
             </div>
-          </div>
+            <h3>{{ i18n "projects.mail-autodiscover.title" }}</h3>
+            <p>{{ i18n "projects.mail-autodiscover.desc" | safeHTML }}</p>
+            <a class="link-arrow" href="{{ i18n "projects.mail-autodiscover.url" }}" target="_blank" rel="noopener">{{ i18n "projects.link" }} {{ partial "icon.html" "external" }}</a>
+          </article></div>
 
-          <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-right" data-aos-delay="200">
-            <div class="project-card">
-              <div class="project-card-header">
-                <h4>{{ i18n "projects.debian.title" }}</h4>
-                <div class="project-badges">
-                  <span class="badge-lang">{{ i18n "projects.debian.lang" }}</span>
-                </div>
-              </div>
-              <p>{{ i18n "projects.debian.desc" | safeHTML }}</p>
-              <a href="{{ i18n "projects.debian.url" }}" target="_blank" rel="noopener" class="project-link">
-                <i class="mdi mdi-open-in-new"></i> Debian QA
-              </a>
+          <div class="col-12 col-md-6 col-xl-4"><article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-icon">{{ partial "icon.html" "shield" }}</span>
+              <span class="project-meta">
+                <span class="project-badge">{{ i18n "projects.security.lang" }}</span>
+                <span class="project-stars">{{ partial "icon.html" "star" }} 34</span>
+              </span>
             </div>
-          </div>
+            <h3>{{ i18n "projects.security.title" }}</h3>
+            <p>{{ i18n "projects.security.desc" | safeHTML }}</p>
+            <a class="link-arrow" href="{{ i18n "projects.security.url" }}" target="_blank" rel="noopener">{{ i18n "projects.link" }} {{ partial "icon.html" "external" }}</a>
+          </article></div>
 
-          <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-left" data-aos-delay="200">
-            <div class="project-card">
-              <div class="project-card-header">
-                <h4>{{ i18n "projects.security.title" }}</h4>
-                <div class="project-badges">
-                  <span class="badge-lang">{{ i18n "projects.security.lang" }}</span>
-                  <span class="badge-stars"><i class="mdi mdi-star"></i> 34</span>
-                </div>
-              </div>
-              <p>{{ i18n "projects.security.desc" | safeHTML }}</p>
-              <a href="{{ i18n "projects.security.url" }}" target="_blank" rel="noopener" class="project-link">
-                <i class="mdi mdi-github"></i> GitHub <i class="mdi mdi-open-in-new"></i>
-              </a>
+          <div class="col-12 col-md-6 col-xl-4"><article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-icon">{{ partial "icon.html" "database" }}</span>
+              <span class="project-meta">
+                <span class="project-badge">{{ i18n "projects.phpmyadmin.lang" }}</span>
+              </span>
             </div>
-          </div>
+            <h3>{{ i18n "projects.phpmyadmin.title" }}</h3>
+            <p>{{ i18n "projects.phpmyadmin.desc" | safeHTML }}</p>
+            <a class="link-arrow" href="{{ i18n "projects.phpmyadmin.url" }}" target="_blank" rel="noopener">{{ i18n "projects.link" }} {{ partial "icon.html" "external" }}</a>
+          </article></div>
 
-          <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-left" data-aos-delay="200">
-            <div class="project-card">
-              <div class="project-card-header">
-                <h4>{{ i18n "projects.mail-autodiscover.title" }}</h4>
-                <div class="project-badges">
-                  <span class="badge-lang">{{ i18n "projects.mail-autodiscover.lang" }}</span>
-                  <span class="badge-stars"><i class="mdi mdi-star"></i> 26</span>
-                </div>
-              </div>
-              <p>{{ i18n "projects.mail-autodiscover.desc" | safeHTML }}</p>
-              <a href="{{ i18n "projects.mail-autodiscover.url" }}" target="_blank" rel="noopener" class="project-link">
-                <i class="mdi mdi-github"></i> GitHub <i class="mdi mdi-open-in-new"></i>
-              </a>
+          <div class="col-12 col-md-6 col-xl-4"><article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-icon">{{ partial "icon.html" "package" }}</span>
+              <span class="project-meta">
+                <span class="project-badge">{{ i18n "projects.debian.lang" }}</span>
+              </span>
             </div>
-          </div>
+            <h3>{{ i18n "projects.debian.title" }}</h3>
+            <p>{{ i18n "projects.debian.desc" | safeHTML }}</p>
+            <a class="link-arrow" href="{{ i18n "projects.debian.url" }}" target="_blank" rel="noopener">{{ i18n "projects.link" }} {{ partial "icon.html" "external" }}</a>
+          </article></div>
 
-          <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-right" data-aos-delay="300">
-            <div class="project-card">
-              <div class="project-card-header">
-                <h4>{{ i18n "projects.action-pr-merge.title" }}</h4>
-                <div class="project-badges">
-                  <span class="badge-lang">{{ i18n "projects.action-pr-merge.lang" }}</span>
-                  <span class="badge-stars"><i class="mdi mdi-star"></i> 9</span>
-                </div>
-              </div>
-              <p>{{ i18n "projects.action-pr-merge.desc" | safeHTML }}</p>
-              <a href="{{ i18n "projects.action-pr-merge.url" }}" target="_blank" rel="noopener" class="project-link">
-                <i class="mdi mdi-github"></i> GitHub <i class="mdi mdi-open-in-new"></i>
-              </a>
+          <div class="col-12 col-md-6 col-xl-4"><article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-icon">{{ partial "icon.html" "merge" }}</span>
+              <span class="project-meta">
+                <span class="project-badge">{{ i18n "projects.action-pr-merge.lang" }}</span>
+                <span class="project-stars">{{ partial "icon.html" "star" }} 9</span>
+              </span>
             </div>
-          </div>
-
+            <h3>{{ i18n "projects.action-pr-merge.title" }}</h3>
+            <p>{{ i18n "projects.action-pr-merge.desc" | safeHTML }}</p>
+            <a class="link-arrow" href="{{ i18n "projects.action-pr-merge.url" }}" target="_blank" rel="noopener">{{ i18n "projects.link" }} {{ partial "icon.html" "external" }}</a>
+          </article></div>
         </div>
-
       </div>
-    </section><!-- End Projects Section -->
+    </section><!-- End Projects -->
 
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact section-bg">
-      <div class="container" data-aos="fade-up">
+    <!-- ======= Audit ======= -->
+    <section class="section section--dark audit" id="audit">
+      <div class="container">
+        <div class="row row-audit">
+          <div class="col-12 col-audit-score">
+            <div class="score-card reveal" aria-hidden="true">
+          <p class="score-eyebrow">{{ i18n "audit.card-eyebrow" }}</p>
+          <div class="score-top">
+            <div class="score-ring" style="--score: 42"><span>{{ i18n "audit.card-score" }}</span></div>
+            <strong>{{ i18n "audit.card-status" }}</strong>
+          </div>
+          <ul class="score-rows">
+            <li>
+              <div class="score-row-head"><span>{{ i18n "audit.row1-label" }}</span><span>42 %</span></div>
+              <div class="score-bar"><span style="width: 42%"></span></div>
+            </li>
+            <li>
+              <div class="score-row-head"><span>{{ i18n "audit.row2-label" }}</span><span>38 %</span></div>
+              <div class="score-bar"><span style="width: 38%"></span></div>
+            </li>
+            <li>
+              <div class="score-row-head"><span>{{ i18n "audit.row3-label" }}</span><span>51 %</span></div>
+              <div class="score-bar"><span style="width: 51%"></span></div>
+            </li>
+            <li>
+              <div class="score-row-head"><span>{{ i18n "audit.row4-label" }}</span><span>67 %</span></div>
+              <div class="score-bar"><span style="width: 67%"></span></div>
+            </li>
+            <li>
+              <div class="score-row-head"><span>{{ i18n "audit.row5-label" }}</span><span>90 %</span></div>
+              <div class="score-bar"><span class="is-accent" style="width: 90%"></span></div>
+            </li>
+          </ul>
+            </div>
+          </div>
+          <div class="col-12 col-audit-copy audit-copy reveal">
+            <p class="eyebrow">{{ i18n "audit.eyebrow" }}</p>
+            <h2>{{ i18n "audit.title" }}</h2>
+            <p>{{ i18n "audit.content" }}</p>
+            <!--sse--><a class="btn btn-accent" href="{{ .Site.Params.links.mailto }}">{{ i18n "audit.cta" }} {{ partial "icon.html" "arrow-right" }}</a><!--/sse-->
+          </div>
+        </div>
+      </div>
+    </section><!-- End Audit -->
 
-        <div class="section-title">
-          <h2>{{ i18n "contact.header" }}</h2>
+    <!-- ======= About ======= -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="row row-about">
+          <div class="col-12 col-about-visual about-visual reveal">
+          <!--sse-->
+          <figure class="about-frame-wrap">
+            <div class="about-frame">
+              <picture>
+                <source srcset="{{ .Site.BaseURL }}assets/img/founder.webp" type="image/webp">
+                <img src="{{ .Site.BaseURL }}assets/img/founder.jpg" alt="{{ i18n "about.photo-alt" }}" width="760" height="1013" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </figure>
+          <!--/sse-->
+          <ul class="about-chips">
+            <li class="about-chip">{{ i18n "about.chip1" }}</li>
+            <li class="about-chip">{{ i18n "about.chip2" }}</li>
+            <li class="about-chip">{{ i18n "about.chip3" }}</li>
+          </ul>
+          </div>
+          <div class="col-12 col-about-copy about-copy reveal">
+            <p class="eyebrow">{{ i18n "about.eyebrow" }}</p>
+            <h2>{{ i18n "about.title" }} <span class="accent-brand">{{ i18n "about.title-accent" }}</span></h2>
+            <p>{{ i18n "about.content" }}</p>
+            <!--sse--><p>{{ i18n "about.founder" | safeHTML }}</p><!--/sse-->
+            <a class="link-arrow" href="#projects">{{ i18n "about.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </div>
+        </div>
+      </div>
+    </section><!-- End About -->
+
+    <!-- ======= Contact band ======= -->
+    <section class="cta-band" id="contact">
+      <div class="container">
+        <div class="cta-copy reveal">
+          <h2>{{ i18n "contact.title" }}</h2>
           <p>{{ i18n "contact.content" }}</p>
         </div>
-
-        <div class="row justify-content-center">
-          <div class="col-lg-6 text-center">
-            <a href="{{ .Site.Params.links.mailto }}" class="contact-cta-btn">
-              <i class="mdi mdi-email"></i> {{ i18n "contact.cta" }}
-            </a>
-            <p class="mt-3">
-              <a href="{{ .Site.Params.links.mailto }}">{{ .Site.Params.links.email }}</a>
-            </p>
-          </div>
+        <div class="cta-actions reveal">
+          <!--sse--><a class="btn btn-accent" href="{{ .Site.Params.links.mailto }}">{{ i18n "contact.cta" }} {{ partial "icon.html" "arrow-right" }}</a><!--/sse-->
+          <a class="btn btn-outline-light" href="#services">{{ i18n "contact.secondary" }}</a>
         </div>
-
       </div>
-    </section><!-- End Contact Section -->
+    </section><!-- End Contact band -->
 
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="footer-top">
-      <div class="container">
-        <div class="row">
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+      <div class="row row-footer">
+        <div class="col-12 col-md-6 col-footer-brand footer-brand">
+          <a class="brand" href="{{ "/" | relLangURL }}#top" aria-label="Wdes SAS">
+            <span class="brand-mark">{{ partial "logo-mark.html" . }}</span>
+            <span class="brand-name">Wdes SAS</span>
+          </a>
+          <p class="footer-tagline">{{ i18n "footer.motd" }}</p>
+          <p class="footer-address">{{ i18n "footer.address" }}</p>
+        </div>
 
-          <div class="col-lg-4 col-md-6">
-            <div class="footer-info">
-              <h3>Wdes</h3>
-              <p class="pb-3"><em>{{ i18n "footer.motd" }}</em></p>
-              <p>
-                {{ i18n "footer.address" }}<br><br>
-                <strong>{{ i18n "footer.email" }}</strong><a href="mailto:{{ .Site.Params.links.email }}">{{ .Site.Params.links.email }}</a><br>
-                <strong>{{ i18n "footer.legal-number" }}</strong><a href="{{ .Site.Params.links.companyOfficialRegistryUrl }}" target="_blank" rel="noopener">{{ .Site.Params.legalNumber }}</a><br>
-                <strong>{{ i18n "footer.legal-EUID-number" }}</strong>{{ .Site.Params.legalEUID }}<br>
-                <strong>{{ i18n "footer.legal-intracom-number" }}</strong><a href="{{ .Site.Params.links.europaVies }}" target="_blank" rel="noopener">{{ .Site.Params.legalVatNumber }}</a><br>
-                <strong>{{ i18n "footer.legal-EORI-number" }}</strong><a href="{{ .Site.Params.links.europaVies }}" target="_blank" rel="noopener">{{ .Site.Params.douaneEORI }}</a><br>
-                <strong>{{ i18n "footer.legal-DUNS-number" }}</strong><a href="{{ .Site.Params.links.altaresDUNS }}" target="_blank" rel="noopener">{{ .Site.Params.altaresDUNS }}</a><br>
-              </p>
-              <div class="social-links mt-3">
-                <!--sse-->
-                <a href="{{ .Site.Params.links.twitter }}" target="_blank" rel="noopener" class="twitter" title="{{ i18n "hidden.twitter" }}"><i class="mdi mdi-twitter"></i></a>
-                <a href="{{ .Site.Params.links.github }}" target="_blank" rel="noopener" class="github" title="{{ i18n "hidden.github" }}"><i class="mdi mdi-github"></i></a>
-                <a href="{{ .Site.Params.links.gitlab }}" target="_blank" rel="noopener" class="gitlab" title="{{ i18n "hidden.gitlab" }}"><i class="mdi mdi-gitlab"></i></a>
-                <a href="{{ .Site.Params.links.linkedin }}" target="_blank" rel="noopener" class="linkedin" title="{{ i18n "hidden.linkedin" }}"><i class="mdi mdi-linkedin"></i></a>
-                <a href="{{ .Site.Params.links.mailto }}" target="_blank" rel="noopener" class="email" title="{{ i18n "hidden.email" }}"><i class="mdi mdi-email"></i></a>
-                <a href="{{ "/legal/" | relLangURL }}" target="_blank" rel="noopener" class="legal" title="{{ i18n "hidden.legal" }}"><i class="mdi mdi-gavel"></i></a>
-                <!--/sse-->
-              </div>
-            </div>
-          </div>
+        <div class="col-12 col-md-6 col-footer-site footer-col">
+          <h3>{{ i18n "footer.nav-title" }}</h3>
+          <ul>
+            <li><a href="#top">{{ i18n "menu.home" }}</a></li>
+            <li><a href="#services">{{ i18n "menu.services" }}</a></li>
+            <li><a href="#projects">{{ i18n "menu.projects" }}</a></li>
+            <li><a href="#about">{{ i18n "menu.about" }}</a></li>
+            <li><a href="#contact">{{ i18n "menu.contact" }}</a></li>
+          </ul>
+        </div>
 
+        <div class="col-12 col-md-6 col-footer-contact footer-col">
+          <h3>{{ i18n "footer.contact-title" }}</h3>
+          <ul>
+            <!--sse-->
+            <li><a href="{{ .Site.Params.links.mailto }}">{{ .Site.Params.links.email }}</a></li>
+            <li><a href="{{ .Site.Params.links.github }}" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="{{ .Site.Params.links.gitlab }}" target="_blank" rel="noopener">GitLab</a></li>
+            <li><a href="{{ .Site.Params.links.twitter }}" target="_blank" rel="noopener">Twitter</a></li>
+            <li><a href="{{ .Site.Params.links.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+            <!--/sse-->
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-footer-legal footer-col">
+          <h3>{{ i18n "footer.legal-title" }}</h3>
+          <ul>
+            <li><a href="{{ "/legal/" | relLangURL }}">{{ i18n "hidden.legal" }}</a></li>
+            <li><a href="{{ "/app-privacy-policy/" | relLangURL }}">{{ i18n "hidden.app-privacy" }}</a></li>
+            <li>{{ i18n "footer.legal-number" }}<a href="{{ .Site.Params.links.companyOfficialRegistryUrl }}" target="_blank" rel="noopener">{{ .Site.Params.legalNumber }}</a></li>
+            <li>{{ i18n "footer.legal-EUID-number" }}{{ .Site.Params.legalEUID }}</li>
+            <li>{{ i18n "footer.legal-intracom-number" }}<a href="{{ .Site.Params.links.europaVies }}" target="_blank" rel="noopener">{{ .Site.Params.legalVatNumber }}</a></li>
+            <li>{{ i18n "footer.legal-EORI-number" }}<a href="{{ .Site.Params.links.douaneEORI }}" target="_blank" rel="noopener">{{ .Site.Params.douaneEORI }}</a></li>
+            <li>{{ i18n "footer.legal-DUNS-number" }}<a href="{{ .Site.Params.links.altaresDUNS }}" target="_blank" rel="noopener">{{ .Site.Params.altaresDUNS }}</a></li>
+          </ul>
         </div>
       </div>
-    </div>
+      </div>
 
-    <div class="container">
-        <div class="copyright">
-            &copy; Copyright <strong><span>{{ .Site.Copyright }}</span></strong>
-        </div>
-        <div class="credits">
-            {{ i18n "footer.designed_by" }}&nbsp;<a href="https://bootstrapmade.com/"
-                target="_blank" rel="nofollow noopener">BootstrapMade</a>
-        </div>
+      <div class="footer-bottom">
+        <p>&copy; {{ .Site.Copyright }}</p>
+        <p><a href="{{ "/legal/" | relLangURL }}">{{ i18n "hidden.legal" }}</a></p>
+      </div>
     </div>
   </footer><!-- End Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" title="{{ i18n "hidden.back-to-top" }}"><i class="mdi mdi-chevron-up"></i></a>
+  <a href="#top" class="back-to-top" title="{{ i18n "hidden.back-to-top" }}" aria-label="{{ i18n "hidden.back-to-top" }}">{{ partial "icon.html" "arrow-up" }}</a>
 
-
-    <!-- Vendor JS Files -->
-    {{ $purecounterLibJs := resources.Get "vendor/purecounter.js/purecounter.js"
-        | fingerprint "sha512"
-    }}
-    <script src="{{ $purecounterLibJs.Permalink }}" integrity="{{ $purecounterLibJs.Data.Integrity }}" crossorigin="anonymous"></script>
-    {{ $aosLibJs := resources.Get "vendor/aos/js/aos.js"
-        | fingerprint "sha512"
-    }}
-    <script src="{{ $aosLibJs.Permalink }}" integrity="{{ $aosLibJs.Data.Integrity }}" crossorigin="anonymous"></script>
-    {{ $bootstrapLibJs := resources.Get "vendor/bootstrap/js/bootstrap.bundle.js"
-        | fingerprint "sha512"
-    }}
-    <script src="{{ $bootstrapLibJs.Permalink }}" integrity="{{ $bootstrapLibJs.Data.Integrity }}" crossorigin="anonymous"></script>
-    {{ $typedLibJs := resources.Get "vendor/typed.js/typed.min.js"
-        | fingerprint "sha512"
-    }}
-    <script src="{{ $typedLibJs.Permalink }}" integrity="{{ $typedLibJs.Data.Integrity }}" crossorigin="anonymous"></script>
-
-    <!-- Template Main JS File -->
-    {{ $options := (dict "targetPath" "assets/js/main.js" "enableSourceMap" true) }}
-    {{ $mainJs := resources.Get "js/main.js"
-        | js.Build $options
-        | minify
-        | fingerprint "sha512"
-    }}
-    <script src="{{ $mainJs.Permalink }}" integrity="{{ $mainJs.Data.Integrity }}" crossorigin="anonymous"></script>
+  <!-- Template Main JS File -->
+  {{ $options := (dict "targetPath" "assets/js/main.js" "enableSourceMap" true) }}
+  {{ $mainJs := resources.Get "js/main.js"
+      | js.Build $options
+      | minify
+      | fingerprint "sha512"
+  }}
+  <script src="{{ $mainJs.Permalink }}" integrity="{{ $mainJs.Data.Integrity }}" crossorigin="anonymous"></script>
 
 </body>
 
