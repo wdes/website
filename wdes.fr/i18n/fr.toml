@@ -1,6 +1,6 @@
 [index-page]
-desc = "Wdes SAS — Ingénierie open-source, API, facturation électronique, infrastructure et conseil en IA, basée en France."
-image-alt = "Wdes SAS — Des logiciels solides, sans tout refaire à zéro : parlons de votre projet."
+desc = "Wdes SAS répare, relie et fait évoluer vos logiciels existants : facturation électronique, automatisation, pilotage et maintenance, sans tout réécrire."
+image-alt = "Wdes SAS — Réparer, relier et faire évoluer vos logiciels existants : audit flash 1–2 jours."
 
 [menu]
 home = "Accueil"
@@ -13,13 +13,13 @@ cta = "Écrivez-nous"
 nav-label = "Navigation principale"
 
 [hero]
-title-line1 = "Des logiciels solides,"
-title-line2 = "sans tout refaire à zéro."
-lead = "Wdes SAS conçoit, modernise et entretient des logiciels open-source, des API (les passerelles entre vos outils), la facturation électronique, l'hébergement et des usages utiles de l'IA. Votre entreprise avance sur une base saine."
-cta-primary = "Parler de votre projet"
-cta-secondary = "Voir nos services"
+title-line1 = "Réparer, relier et faire évoluer"
+title-line2 = "vos logiciels existants."
+lead = "Wdes SAS travaille sur les outils que vous utilisez déjà : facturation électronique, automatisation des tâches répétitives et pilotage de l'activité, sans tout réécrire. Basé à Gourin, en Bretagne."
+cta-primary = "Audit flash 1–2 jours"
+cta-secondary = "Parler de votre projet"
 meta-location = "Gourin, Bretagne — France"
-meta-focus = "API, facturation électronique et IA"
+meta-focus = "Facturation électronique, automatisation et pilotage"
 visual-title = "suivi dans la durée"
 visual-status = "En production"
 visual-row1 = "Dépendances à jour"
@@ -44,117 +44,108 @@ repos = "Dépôts publics"
 
 [problem]
 eyebrow = "Pourquoi agir"
-title = "Un vieux logiciel ne prévient pas. Il finit par coûter cher à vous et à vos équipes techniques."
-row1-title = "Le poids de l'existant (code legacy)"
-row1-text = "Code vieillissant, composants abandonnés, mises à jour repoussées : chaque mois d'attente alourdit la facture et ralentit les équipes."
-row2-title = "Les exigences de sécurité"
-row2-text = "Failles logicielles, composants tiers à risque, conformité : les obligations montent plus vite que les effectifs internes."
-row3-title = "Le sujet de l'IA"
-row3-text = "L'IA promet beaucoup. Branchée à la va-vite, sans tests métier ni contrôle des réponses, elle fabrique surtout des erreurs difficiles à repérer."
+title = "Ce qui bloque vos équipes au quotidien."
+row1-title = "Les soirées passées à recouper les factures"
+row1-text = "Devis, factures, relances : les informations sont éparpillées entre plusieurs tableurs et le logiciel comptable. On recopie, on vérifie, on relance à la main, et une erreur se glisse vite."
+row2-title = "Des outils qui ne se parlent pas"
+row2-text = "En PME, le CRM, l'ERP, la facturation et les paiements vivent chacun de leur côté. Les mêmes données sont saisies plusieurs fois, les erreurs s'accumulent et les indicateurs arrivent quand il est trop tard pour réagir."
+row3-title = "Un logiciel qui ralentit tout le monde"
+row3-text = "Le logiciel vieillit, devient lent, accumule les failles de sécurité. Les développeurs passent leur temps à éteindre des incendies au lieu de livrer ce qui crée de la valeur."
 
 [principles]
-title = "Un travail d'ingénieur qui dure."
-content = "Pas de promesses en l'air ni d'effets de mode : une méthode claire, des choix techniques assumés et un code qu'une autre équipe peut reprendre."
-reliable-title = "Plus fiable"
-reliable-text = "Tests automatisés, relecture du code et intégration continue (CI/CD) : chaque changement est vérifié avant d'arriver chez vos utilisateurs."
-maintainable-title = "Plus simple à entretenir"
-maintainable-text = "Un code lisible, documenté et tenu à jour, prévu pour tourner plusieurs années."
-open-title = "Plus ouvert"
-open-text = "Open-source par défaut, bâti sur des standards connus. Vous n'êtes enfermé ni chez un éditeur, ni chez un prestataire."
-augmented-title = "Utile avec l'IA"
-augmented-text = "L'IA sert là où elle fait vraiment gagner du temps, encadrée par des règles et des tests métier."
+eyebrow = "Nos engagements"
+title = "Notre façon de travailler."
+content = "Des choix techniques explicites, du code testé et documenté, et des outils standards que votre équipe peut reprendre."
+reliable-title = "Tests et relecture"
+reliable-text = "Tests automatisés, relecture de code et intégration continue (CI/CD) : chaque modification est vérifiée avant d'arriver chez vos utilisateurs."
+maintainable-title = "Code documenté et tenu à jour"
+maintainable-text = "Un code lisible, documenté et mis à jour, pensé pour tourner pendant des années et être repris par quelqu'un d'autre."
+open-title = "Standards ouverts"
+open-text = "Open-source par défaut, sur des technologies courantes. Vous gardez la propriété de votre code et la liberté de changer de prestataire."
+augmented-title = "IA utile et encadrée"
+augmented-text = "L'IA est utilisée là où elle fait vraiment gagner du temps, avec des règles précises et des tests métier pour vérifier les réponses."
 
 [services]
 eyebrow = "Services"
-title = "Des prestations à la carte, selon vos besoins."
-content = "Coup de main ponctuel ou suivi sur plusieurs années : chaque mission s'adapte à l'organisation de votre équipe."
+title = "Quatre façons d'avancer, selon votre besoin."
+content = "Nous partons de ce qui existe déjà et travaillons par étapes, selon la taille de votre équipe."
 link = "Discuter de ce besoin"
-stack-title = "Outils et technologies"
 
-[services.ai]
-title = "Conseil et intégration IA"
-content = "Intégration de modèles de langage (LLM) dans vos outils internes, avec des tests métier et des contrôles stricts pour obtenir des réponses fiables."
+[services.flash]
+title = "Audit flash — 1 à 2 jours"
+content = "Code, sécurité, performances ou API qui ralentit : un état des lieux écrit et un plan d'action priorisé, sans engagement lourd."
+link = "Voir l'audit flash"
 
-[services.dev]
-title = "Développement logiciel et API"
-content = "API REST en PHP/Laravel et Rust, back-office Angular, applications mobiles React Native, kits d'intégration (SDK) et alertes push, SMS ou Slack."
+[services.steer]
+title = "Gagner du temps et piloter votre activité"
+content = "Facturation électronique (Factur-X, SuperPDP, Chorus Pro), paramétrage de Dolibarr ou de votre logiciel métier, contrôle des fournisseurs (INSEE/INPI, URSSAF) et tableaux de bord simples : factures en attente, encaissements, relances."
 
-[services.einvoicing]
-title = "Facturation électronique"
-content = "Factures Factur-X (PDF/A-3 accompagné de ses données XML), dépôt et suivi sur SuperPDP, envoi vers Chorus Pro. Proformas, avoirs, bons de commande et paramétrage de Dolibarr."
+[services.connect]
+title = "Relier et automatiser vos outils"
+content = "Passerelles API entre votre ERP, votre CRM, la facturation et les paiements (MangoPay, SEPA, KYC/KYB), outils internes sur mesure et usages encadrés de l'IA sur vos données."
 
-[services.payments]
-title = "Paiements et contrôle d'identité (KYC/KYB)"
-content = "Intégration MangoPay : prélèvements SEPA, authentification forte (SCA), portefeuilles cloisonnés (wallets), encaissements, reversements et virements. Vérification d'identité des particuliers (KYC) et des sociétés (KYB), relevés et exports comptables."
-
-[services.verification]
-title = "Vérification d'entreprises partenaires"
-content = "Interrogation des bases INSEE/INPI (SIREN/SIRET, statut, adresse) et suivi de l'attestation de vigilance URSSAF avant de référencer un fournisseur ou un sous-traitant."
-
-[services.lts]
-title = "Maintenance longue durée"
-content = "Un logiciel ancien freine votre activité ? Nous le mettons à niveau par étapes et assurons son suivi, sans repartir d'une feuille blanche."
-
-[services.infra]
-title = "Infrastructure et hébergement"
-content = "AWS (EC2, S3, CloudFront, Lambda), OVH, Infomaniak, sauvegardes selon la règle 3-2-1 (trois copies sur deux supports, dont une ailleurs), hébergement de Sentry pour suivre les erreurs, mises en ligne et supervision."
-
-[services.audit]
-title = "Audit et sécurité"
-content = "Audit du code, contrôle des droits d'accès et correction des failles, avec un plan d'action classé par urgence."
-
-[services.team]
-title = "Appui à votre équipe"
-content = "Relecture de code, préparation des évolutions, renfort sur vos développements et traitement des demandes courantes, aux côtés de vos développeurs."
+[services.care]
+title = "Reprendre, sécuriser et faire tourner l'existant"
+content = "Maintenance PHP/Laravel et Rust, mises à niveau progressives, hébergement AWS, OVH ou Infomaniak, sauvegardes 3-2-1, supervision Sentry, CI/CD et renfort de votre équipe."
 
 [services.custom-title]
 title = "Un besoin à cheval sur plusieurs sujets ?"
-content = "Audit, migration, entretien ou IA : nous prenons uniquement ce qui vous sert, sans vous rendre dépendant d'un prestataire ou d'une technologie fermée."
+content = "Audit, facturation, automatisation, maintenance ou IA : nous assemblons ce qui est utile, sans vous enfermer dans un prestataire ou dans vos choix techniques."
 link = "Parlons-en"
 
 [situations]
 eyebrow = "Cas concrets"
-title = "Sept situations vues sur le terrain."
-content = "Des problèmes fréquents et la réponse que nous mettons en place. Une règle ne bouge pas : vous gardez la main sur vos choix techniques et vos prestataires."
+title = "Des situations concrètes, et ce que nous mettons en place."
+content = "Neuf situations que nous rencontrons souvent. Les détails techniques sont sur les pages « En savoir plus »."
+
+[situations.tpe-pilotage]
+tag = "TPE — temps et pilotage"
+title = "« Je passe trop de temps à recouper mes devis, factures et relances. »"
+content = "Nous regroupons les informations dans un tableau de bord simple : factures en attente, encaissements, relances à faire. La facturation électronique est mise en place et les fournisseurs sont contrôlés automatiquement, pour que vous n'ayez plus à recouper les mêmes données plusieurs fois."
+
+[situations.pme-tools]
+tag = "PME — outils dispersés"
+title = "« Nos ventes, notre facturation et nos paiements ne se parlent pas. »"
+content = "Nous relions vos outils existants par des passerelles API, sans les remplacer. Les ventes déclenchent la facturation et les paiements, les données ne sont plus ressaisies et vous disposez d'indicateurs à jour pour piloter l'activité."
 
 [situations.invoicing]
 tag = "Facturation électronique"
 title = "« Nos factures doivent passer par une plateforme agréée. »"
-content = "Création de factures Factur-X (PDF/A-3 avec XML intégré, profils conformes, détail de TVA, avoirs), dépôt et suivi des statuts et rejets sur SuperPDP, envoi vers Chorus Pro, proformas et bons de commande. Nous réglons aussi le module de facturation électronique de Dolibarr."
+content = "Nous mettons en place la facturation électronique de bout en bout : émission des factures, dépôt et suivi des rejets, transmission vers la plateforme publique et paramétrage de votre logiciel de gestion. Vous restez concentré sur vos clients."
 
 [situations.payments]
-tag = "Paiements et KYC/KYB"
+tag = "Paiements et contrôle d'identité"
 title = "« Notre place de marché doit encaisser et reverser de l'argent. »"
-content = "Intégration MangoPay : prélèvements SEPA, authentification forte (SCA), portefeuilles dédiés, encaissements, reversements et virements ; gestion des frais, relevés et exports comptables. Contrôle des justificatifs KYC/KYB, parcours hébergé, suivi des dates d'expiration et relances."
+content = "Nous intégrons les paiements et les reversements, avec les contrôles d'identité des particuliers et des entreprises et le suivi des pièces à renouveler. Les exports comptables sont prêts pour votre expert-comptable."
 
 [situations.api]
 tag = "API et back-end"
-title = "« Notre API Laravel ralentit et complique chaque nouveauté. »"
-content = "Remise à plat des données, migrations, tests automatisés et analyse statique du code ; documentation OpenAPI ; réglage des requêtes, des index, de la pagination et des exports."
+title = "« Notre API ralentit et chaque nouvelle fonctionnalité coûte plus cher. »"
+content = "Nous reprenons le modèle de données, ajoutons des tests automatisés, documentons l'API et optimisons les requêtes. Les évolutions redeviennent possibles sans tout casser."
 
 [situations.fullstack]
 tag = "Web, mobile et connecteurs"
-title = "« Il nous faut un outil interne, une application mobile ou un SDK. »"
-content = "Interface d'administration Angular, site web et application mobile React Native, kit d'intégration (SDK) pour vos clients, notifications push, SMS et Slack."
+title = "« Il nous faut un outil interne, une application mobile ou un kit d'intégration. »"
+content = "Nous concevons l'interface web, l'application mobile ou le kit d'intégration dont vos clients et vos équipes ont besoin, avec les notifications utiles et une prise en main simple."
 
 [situations.infra]
-tag = "Infrastructure"
-title = "« Nos mises en ligne doivent tenir la charge. »"
-content = "AWS (EC2, S3, CloudFront, Lambda), OVH, Infomaniak, sauvegardes 3-2-1, hébergement d'un serveur Sentry, automatisation des mises en ligne et supervision."
+tag = "Hébergement"
+title = "« Notre hébergement doit suivre la charge et rester fiable. »"
+content = "Nous mettons en place l'hébergement, les sauvegardes et la supervision, puis nous automatisons les mises en ligne pour livrer plus souvent et dormir tranquilles."
 
 [situations.security]
 tag = "Sécurité et renfort"
 title = "« Nous devons sécuriser l'existant et soulager l'équipe. »"
-content = "Audit, relecture de code, vérification des accès et correction des failles ; préparation des évolutions, accompagnement des développeurs, support et traitement des demandes."
+content = "Nous réalisons l'audit, la revue de code et les corrections prioritaires, puis nous accompagnons vos développeurs au quotidien pour que les sujets de fond avancent."
 
 [situations.verification]
 tag = "Vérification d'entreprise"
-title = "« Nous devons contrôler chaque partenaire avant de l'ajouter. »"
-content = "Recherche et contrôle via l'annuaire INSEE/INPI (SIREN/SIRET, nom, adresse, statut) et suivi de l'attestation de vigilance URSSAF pour sécuriser vos relations avec vos fournisseurs et sous-traitants."
+title = "« Nous devons vérifier un partenaire avant de le référencer. »"
+content = "Nous contrôlons les entreprises partenaires avant de les référencer et suivons la validité de leurs attestations, pour éviter les dossiers incomplets ou périmés."
 
 [situations.custom]
-title = "Votre cas n'est pas dans la liste ?"
-content = "Chaque entreprise a ses contraintes. Expliquez-nous les vôtres : nous vous donnons un premier avis technique et l'ordre dans lequel agir."
+title = "Votre situation ne figure pas ici ?"
+content = "Chaque entreprise a ses propres contraintes. Décrivez-nous la vôtre : nous vous répondons avec un premier avis technique et l'ordre dans lequel traiter les choses."
 link = "Parlons-en"
 
 [projects]
@@ -201,18 +192,18 @@ url = "https://github.com/sudo-bot/action-pull-request-merge"
 
 [method]
 eyebrow = "Méthode"
-title = "Avancer par étapes, du premier bilan à un outil serein."
-step1-title = "Cadrer"
-step1-text = "Regarder ce qui existe, classer les risques et fixer des objectifs clairs."
-step2-title = "Construire"
-step2-text = "Développer ou moderniser par petits lots, vérifiables à chaque étape."
-step3-title = "Fiabiliser"
+title = "Nous travaillons par étapes, sur ce qui existe déjà."
+step1-title = "Nous regardons l'existant"
+step1-text = "Nous lisons le code, testons les parcours critiques et listons les risques avec vous."
+step2-title = "Nous réparons par petits lots"
+step2-text = "Chaque lot est testé, livré et vérifié avant le suivant. Vous voyez l'avancement en continu."
+step3-title = "Nous ajoutons tests et supervision"
 step3-text = "Ajout de tests, supervision et documentation pour que le logiciel vive sans nous."
-step4-title = "Résultat"
+step4-title = "Ce que ça change"
 step4-text = "Un outil assaini, une équipe autonome et un budget maîtrisé."
 
 [audit]
-card-eyebrow = "Exemple d'état des lieux"
+card-eyebrow = "Exemple de compte rendu"
 card-score = "42 %"
 card-status = "En cours de remise à niveau"
 row1-label = "Dépendances à jour"
@@ -220,10 +211,10 @@ row2-label = "Tests automatisés"
 row3-label = "Documentation"
 row4-label = "Intégration continue"
 row5-label = "Alertes sécurité"
-eyebrow = "Diagnostic technique"
-title = "Où en est vraiment votre logiciel ?"
-content = "Décrivez votre situation : nous vous répondons avec un premier avis technique et les points à traiter d'abord."
-cta = "Ouvrir la discussion"
+eyebrow = "Audit flash"
+title = "Un audit flash de 1 à 2 jours pour savoir où vous en êtes."
+content = "Sur le code, la sécurité, les performances ou une API qui ralentit : vous recevez un compte rendu écrit et un plan d'action priorisé, prêt à être exécuté par votre équipe ou avec nous. Sans engagement lourd."
+cta = "Demander un audit flash"
 
 [about]
 eyebrow = "À propos"
@@ -294,7 +285,6 @@ security-title = "Sécurité et contact"
 contact-name = "William Desportes"
 email-label = "Email de contact :"
 
-
 [service]
 back = "Retour à l'accueil"
 breadcrumb-label = "Fil d'Ariane"
@@ -310,29 +300,49 @@ learn-more = "En savoir plus"
 eyebrow = "FAQ"
 title = "Vos questions, nos réponses."
 content = "Les réponses aux questions que nos clients se posent le plus souvent avant de démarrer une mission."
-group1-title = "Reprise d'existant et dépendance"
-q1 = "Faut-il tout réécrire si notre logiciel a plusieurs années ?"
-a1 = "Rarement. La réécriture complète paraît une idée séduisante, mais elle coûte cher, bloque les évolutions pendant des mois et crée toute une série de nouveaux bugs, surtout si le code actuel n'a pas de tests automatisés. Nous préférons mettre le code à niveau par étapes : d'abord les dépendances à mettre à jour et les tests automatisés, puis les parties qui ralentissent vraiment vos équipes."
-q2 = "Sommes-nous liés à Wdes SAS une fois le projet livré ?"
-a2 = "Non. Le code est livré documenté, testé et bâti sur des outils open-source courants (PHP/Laravel, Rust, Angular, Docker). Votre équipe interne ou un autre prestataire peut reprendre la main à tout moment."
-q3 = "Pouvez-vous intervenir sans couper notre activité ?"
-a3 = "Oui. C'est notre spécialité : intervenir sur un système en production, sans interruption de service dans la mesure du possible. Les changements sont découpés en petits lots, testés en intégration et déployés en continu (CI/CD, qui vérifie automatiquement chaque modification) puis livrés en production au quotidien, sans que vos utilisateurs n'aient à les subir."
-group2-title = "Facturation électronique, paiements et conformité"
-q4 = "Comment préparez-vous le passage à la facturation électronique ?"
-a4 = "Nous mettons en place la génération de factures Factur-X (un PDF/A-3 lisible par un humain qui contient aussi les données XML lues par les logiciels), le dépôt et le suivi des rejets sur SuperPDP, l'envoi vers Chorus Pro et le réglage de l'ERP Dolibarr ou de votre logiciel métier."
-q5 = "Comment gérez-vous les encaissements et reversements sur une place de marché ?"
-a5 = "Nous intégrons MangoPay (prélèvements SEPA, authentification forte SCA, portefeuilles cloisonnés, virements et exports comptables) ainsi que les contrôles d'identité des particuliers (KYC) et des sociétés (KYB), avec suivi des pièces expirées."
-q6 = "Peut-on automatiser la vérification des fournisseurs et sous-traitants ?"
-a6 = "Oui. Nous vérifions les fournisseurs et sous-traitants via les bases INSEE/INPI (SIREN/SIRET, statut, adresse) ainsi que les attestations de vigilance URSSAF, avec intégration dans votre outil si le besoin le justifie."
-group3-title = "IA, sécurité et hébergement"
-q7 = "Comment éviter que l'IA invente des réponses fausses dans nos outils ?"
-a7 = "Nous n'intégrons jamais un modèle de langage (LLM) sans garde-fous. Ses sorties sont encadrées par des règles précises, appuyées sur vos données, et contrôlées par des tests métier automatisés avant d'arriver devant vos utilisateurs."
-q8 = "Où sont hébergées nos données et comment sont-elles sauvegardées ?"
-a8 = "Selon vos contraintes, sur AWS, OVH ou Infomaniak, avec des sauvegardes suivant la règle 3-2-1 (trois copies sur deux supports différents, dont une stockée ailleurs) et un suivi des erreurs via un Sentry auto-hébergé."
-q9 = "Travaillez-vous avec une équipe technique déjà en place ?"
-a9 = "Oui. Nous intervenons souvent en renfort : audit de sécurité, relecture de code, cadrage technique ou traitement des sujets de fond pour soulager vos développeurs au quotidien."
-group4-title = "Organisation, délais et budget"
-q10 = "Comment démarre une mission ?"
-a10 = "Par un échange court sur votre contexte et vos priorités. Nous vous envoyons ensuite un premier avis technique et les points à traiter d'abord, puis une proposition par étapes, sans engagement sur plusieurs années."
-q11 = "Peut-on commencer par une petite intervention avant de s'engager ?"
-a11 = "Oui. Un audit ciblé, la correction d'un point bloquant sur une API ou la mise en place de la facturation électronique sont des points de départ fréquents avant d'envisager un suivi régulier."
+group1-title = "Démarrer une mission"
+group2-title = "Reprise d'existant et dépendance"
+group3-title = "Facturation électronique, paiements et conformité"
+group4-title = "IA, sécurité et hébergement"
+q1 = "Peut-on commencer par une petite intervention avant de s'engager ?"
+a1 = "Oui. L'audit flash dure 1 à 2 jours et porte sur le code, la sécurité, les performances ou une API qui ralentit. Vous recevez un compte rendu écrit et un plan d'action priorisé, prêt à être exécuté par votre équipe ou avec nous. C'est une prestation ponctuelle, sans engagement lourd."
+q2 = "Comment démarre une mission ?"
+a2 = "Par un échange court sur votre contexte et vos priorités. Nous vous envoyons ensuite un premier avis technique et les points à traiter d'abord, puis une proposition par étapes, sans engagement sur plusieurs années."
+q3 = "Faut-il tout réécrire si notre logiciel a plusieurs années ?"
+a3 = "Rarement. La réécriture complète paraît une idée séduisante, mais elle coûte cher, bloque les évolutions pendant des mois et crée toute une série de nouveaux bugs, surtout si le code actuel n'a pas de tests automatisés. Nous préférons mettre le code à niveau par étapes : d'abord les dépendances à mettre à jour et les tests automatisés, puis les parties qui ralentissent vraiment vos équipes."
+q4 = "Sommes-nous liés à Wdes SAS une fois le projet livré ?"
+a4 = "Non. Le code est livré documenté, testé et bâti sur des outils open-source courants (PHP/Laravel, Rust, Angular, Docker). Votre équipe interne ou un autre prestataire peut reprendre la main à tout moment."
+q5 = "Pouvez-vous intervenir sans couper notre activité ?"
+a5 = "Oui. C'est notre spécialité : intervenir sur un système en production, sans interruption de service dans la mesure du possible. Les changements sont découpés en petits lots, testés en intégration et déployés en continu (CI/CD, qui vérifie automatiquement chaque modification) puis livrés en production au quotidien, sans que vos utilisateurs n'aient à les subir."
+q6 = "Comment préparez-vous le passage à la facturation électronique ?"
+a6 = "Nous mettons en place la facturation électronique de bout en bout : émission des factures, dépôt et suivi des rejets, transmission vers la plateforme publique et paramétrage de l'ERP Dolibarr ou de votre logiciel métier. Les détails techniques sont sur la page Facturation électronique."
+q7 = "Comment gérez-vous les encaissements et reversements sur une place de marché ?"
+a7 = "Nous intégrons les encaissements et les reversements sur des portefeuilles cloisonnés, avec les contrôles d'identité des particuliers (KYC) et des sociétés (KYB) et le suivi des pièces expirées. Les exports comptables sont prêts pour votre expert-comptable ; les détails techniques sont sur la page Paiements et contrôle d'identité."
+q8 = "Peut-on automatiser la vérification des fournisseurs et sous-traitants ?"
+a8 = "Oui. Nous vérifions les fournisseurs et sous-traitants avant de les référencer et suivons la validité de leurs attestations, avec intégration dans votre outil si le besoin le justifie."
+q9 = "Comment éviter que l'IA invente des réponses fausses dans nos outils ?"
+a9 = "Nous n'intégrons jamais un modèle de langage (LLM) sans garde-fous. Ses sorties sont encadrées par des règles précises, appuyées sur vos données, et contrôlées par des tests métier automatisés avant d'arriver devant vos utilisateurs."
+q10 = "Où sont hébergées nos données et comment sont-elles sauvegardées ?"
+a10 = "Selon vos contraintes, sur AWS, OVH ou Infomaniak, avec des sauvegardes suivant la règle 3-2-1 (trois copies sur deux supports différents, dont une stockée ailleurs) et un suivi des erreurs via un Sentry auto-hébergé."
+q11 = "Travaillez-vous avec une équipe technique déjà en place ?"
+a11 = "Oui. Nous intervenons souvent en renfort : audit de sécurité, relecture de code, cadrage technique ou traitement des sujets de fond pour soulager vos développeurs au quotidien."
+
+[profiles]
+eyebrow = "Vous êtes"
+title = "Par où commencer ?"
+content = "Nous partons de votre taille d'équipe et des outils que vous utilisez déjà."
+tpe-title = "TPE"
+tpe-subtitle = "Dirigeant seul ou petite équipe, sans développeur"
+tpe-need = "Vous passez vos soirées à recouper devis, factures et relances entre plusieurs tableurs."
+tpe-offer = "Facturation électronique (Factur-X, SuperPDP, Chorus Pro, Dolibarr), contrôle automatique des fournisseurs (INSEE/INPI, attestations URSSAF) et un tableau de bord simple : factures en attente, encaissements, relances."
+tpe-link = "En parler"
+pme-title = "PME"
+pme-subtitle = "Équipe de 10 à 200 personnes, outils métier disparates, peu ou pas de développeur interne"
+pme-need = "Vos outils ne se parlent pas, les tâches répétitives s'accumulent et vos indicateurs arrivent trop tard."
+pme-offer = "Passerelles API entre ERP, CRM, facturation et paiements (MangoPay, SEPA, KYC/KYB), outils internes sur mesure, reprise d'un logiciel vieillissant sans couper l'activité, hébergement suivi (AWS, OVH, Infomaniak, sauvegardes 3-2-1, Sentry) et usages encadrés de l'IA sur vos données internes."
+pme-link = "En parler"
+eti-title = "ETI et grandes entreprises"
+eti-subtitle = "Votre équipe technique est déjà en place"
+eti-need = "Vous voulez tester un prestataire sans engagement lourd, débloquer un sujet critique ou renforcer l'équipe."
+eti-offer = "Audit flash de 1 à 2 jours sur le code, la sécurité, les performances ou une API qui ralentit, avec compte rendu écrit et plan d'action priorisé. Ensuite : relecture de code, mises à niveau progressives (PHP/Laravel, Rust, Angular, React Native), CI/CD et appui régulier aux développeurs."
+eti-link = "Demander un audit flash"

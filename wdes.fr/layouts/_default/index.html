@@ -42,11 +42,11 @@
     {{ $siteID := printf "%s#website" .Site.BaseURL }}
     {{ $personID := "https://williamdes.eu/#person" }}
     {{ $logoURL := printf "%sassets/logo/wdes_1024x1024.png" .Site.BaseURL }}
-    {{ $serviceKeys := slice "ai" "dev" "einvoicing" "payments" "verification" "lts" "infra" "audit" "team" }}
+    {{ $serviceKeys := slice "flash" "steer" "connect" "care" }}
     {{ $servicePaths := dict
-        "einvoicing" "/services/facturation-electronique"
-        "payments" "/services/paiements-kyc"
-        "lts" "/services/support-long-terme" }}
+        "steer" "/services/facturation-electronique"
+        "connect" "/services/paiements-kyc"
+        "care" "/services/support-long-terme" }}
     {{ $serviceItems := slice }}
     {{ range $serviceKeys }}
       {{ $item := dict
@@ -56,14 +56,18 @@
           "description" (i18n (printf "services.%s.content" .))
           "provider" (dict "@id" $orgID)
           "areaServed" (dict "@type" "Country" "name" "France") }}
-      {{ with index $servicePaths . }}
-        {{ with $.Site.GetPage . }}
-          {{ $item = merge $item (dict "url" .Permalink) }}
+      {{ if eq . "flash" }}
+        {{ $item = merge $item (dict "url" (printf "%s#audit" $.Permalink)) }}
+      {{ else }}
+        {{ with index $servicePaths . }}
+          {{ with $.Site.GetPage . }}
+            {{ $item = merge $item (dict "url" .Permalink) }}
+          {{ end }}
         {{ end }}
       {{ end }}
       {{ $serviceItems = $serviceItems | append $item }}
     {{ end }}
-    {{ $faqKeys := slice "invoicing" "payments" "api" "fullstack" "infra" "security" "verification" }}
+    {{ $faqKeys := slice "tpe-pilotage" "pme-tools" "invoicing" "payments" "api" "fullstack" "infra" "security" "verification" }}
     {{ $questions := slice }}
     {{ range $faqKeys }}
       {{ $questions = $questions | append (dict
@@ -263,8 +267,8 @@
             <h1>{{ i18n "hero.title-line1" }}<br><span class="accent">{{ i18n "hero.title-line2" }}</span></h1>
             <p class="hero-lead">{{ i18n "hero.lead" }}</p>
             <div class="hero-actions">
-              <!--sse--><a class="btn btn-accent" href="{{ .Site.Params.links.mailto }}">{{ i18n "hero.cta-primary" }} {{ partial "icon.html" "arrow-right" }}</a><!--/sse-->
-              <a class="btn btn-outline-light" href="#services">{{ i18n "hero.cta-secondary" }}</a>
+              <a class="btn btn-accent" href="#audit">{{ i18n "hero.cta-primary" }} {{ partial "icon.html" "arrow-right" }}</a>
+              <!--sse--><a class="btn btn-outline-light" href="{{ .Site.Params.links.mailto }}">{{ i18n "hero.cta-secondary" }}</a><!--/sse-->
             </div>
             <ul class="hero-meta">
               <li>{{ partial "icon.html" "map-pin" }} {{ i18n "hero.meta-location" }}</li>
@@ -301,6 +305,40 @@
         </div>
       </div>
     </section><!-- End Hero -->
+
+    <!-- ======= Profiles ======= -->
+    <section class="section profiles" id="profiles">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{{ i18n "profiles.eyebrow" }}</p>
+          <h2>{{ i18n "profiles.title" }}</h2>
+          <p class="section-lead">{{ i18n "profiles.content" }}</p>
+        </div>
+        <div class="row row-profiles">
+          <div class="col-12 col-lg-4"><article class="profile-card reveal">
+            <span class="profile-tag">{{ i18n "profiles.tpe-title" }}</span>
+            <p class="profile-subtitle">{{ i18n "profiles.tpe-subtitle" }}</p>
+            <p class="profile-need">{{ i18n "profiles.tpe-need" }}</p>
+            <p class="profile-offer">{{ i18n "profiles.tpe-offer" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "profiles.tpe-link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+          <div class="col-12 col-lg-4"><article class="profile-card reveal">
+            <span class="profile-tag">{{ i18n "profiles.pme-title" }}</span>
+            <p class="profile-subtitle">{{ i18n "profiles.pme-subtitle" }}</p>
+            <p class="profile-need">{{ i18n "profiles.pme-need" }}</p>
+            <p class="profile-offer">{{ i18n "profiles.pme-offer" }}</p>
+            <a class="link-arrow" href="#contact">{{ i18n "profiles.pme-link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+          <div class="col-12 col-lg-4"><article class="profile-card reveal">
+            <span class="profile-tag">{{ i18n "profiles.eti-title" }}</span>
+            <p class="profile-subtitle">{{ i18n "profiles.eti-subtitle" }}</p>
+            <p class="profile-need">{{ i18n "profiles.eti-need" }}</p>
+            <p class="profile-offer">{{ i18n "profiles.eti-offer" }}</p>
+            <a class="link-arrow" href="#audit">{{ i18n "profiles.eti-link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          </article></div>
+        </div>
+      </div>
+    </section><!-- End Profiles -->
 
     <!-- ======= Ecosystem strip ======= -->
     <section class="ecosystem">
@@ -421,24 +459,17 @@
         </div>
 
         <div class="row row-modules">
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
-            <span class="module-icon">{{ partial "icon.html" "sparkles" }}</span>
-            <h3>{{ i18n "services.ai.title" }}</h3>
-            <p>{{ i18n "services.ai.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+          <div class="col-12 col-md-6"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "search" }}</span>
+            <h3>{{ i18n "services.flash.title" }}</h3>
+            <p>{{ i18n "services.flash.content" }}</p>
+            <a class="link-arrow" href="#audit">{{ i18n "services.flash.link" }} {{ partial "icon.html" "arrow-right" }}</a>
           </article></div>
 
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
-            <span class="module-icon">{{ partial "icon.html" "code" }}</span>
-            <h3>{{ i18n "services.dev.title" }}</h3>
-            <p>{{ i18n "services.dev.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+          <div class="col-12 col-md-6"><article class="module-card reveal">
             <span class="module-icon">{{ partial "icon.html" "doc" }}</span>
-            <h3>{{ i18n "services.einvoicing.title" }}</h3>
-            <p>{{ i18n "services.einvoicing.content" }}</p>
+            <h3>{{ i18n "services.steer.title" }}</h3>
+            <p>{{ i18n "services.steer.content" }}</p>
             <div class="module-card-links">
               <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
               {{ with .Site.GetPage "/services/facturation-electronique" }}
@@ -447,10 +478,10 @@
             </div>
           </article></div>
 
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
-            <span class="module-icon">{{ partial "icon.html" "card" }}</span>
-            <h3>{{ i18n "services.payments.title" }}</h3>
-            <p>{{ i18n "services.payments.content" }}</p>
+          <div class="col-12 col-md-6"><article class="module-card reveal">
+            <span class="module-icon">{{ partial "icon.html" "merge" }}</span>
+            <h3>{{ i18n "services.connect.title" }}</h3>
+            <p>{{ i18n "services.connect.content" }}</p>
             <div class="module-card-links">
               <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
               {{ with .Site.GetPage "/services/paiements-kyc" }}
@@ -459,17 +490,10 @@
             </div>
           </article></div>
 
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
-            <span class="module-icon">{{ partial "icon.html" "search" }}</span>
-            <h3>{{ i18n "services.verification.title" }}</h3>
-            <p>{{ i18n "services.verification.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
+          <div class="col-12 col-md-6"><article class="module-card reveal">
             <span class="module-icon">{{ partial "icon.html" "refresh" }}</span>
-            <h3>{{ i18n "services.lts.title" }}</h3>
-            <p>{{ i18n "services.lts.content" }}</p>
+            <h3>{{ i18n "services.care.title" }}</h3>
+            <p>{{ i18n "services.care.content" }}</p>
             <div class="module-card-links">
               <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
               {{ with .Site.GetPage "/services/support-long-terme" }}
@@ -478,56 +502,11 @@
             </div>
           </article></div>
 
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
-            <span class="module-icon">{{ partial "icon.html" "server" }}</span>
-            <h3>{{ i18n "services.infra.title" }}</h3>
-            <p>{{ i18n "services.infra.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
-            <span class="module-icon">{{ partial "icon.html" "shield" }}</span>
-            <h3>{{ i18n "services.audit.title" }}</h3>
-            <p>{{ i18n "services.audit.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
-            <span class="module-icon">{{ partial "icon.html" "users" }}</span>
-            <h3>{{ i18n "services.team.title" }}</h3>
-            <p>{{ i18n "services.team.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
-          </article></div>
-
           <div class="col-12"><article class="module-card module-card--dashed reveal">
             <h3>{{ i18n "services.custom-title.title" }}</h3>
             <p>{{ i18n "services.custom-title.content" }}</p>
             <a class="link-arrow" href="#contact">{{ i18n "services.custom-title.link" }} {{ partial "icon.html" "arrow-right" }}</a>
           </article></div>
-        </div>
-
-        <div class="stack reveal">
-          <p class="stack-title">{{ i18n "services.stack-title" }}</p>
-          <ul class="stack-list">
-            <li class="stack-chip">PHP / Laravel</li>
-            <li class="stack-chip">Rust</li>
-            <li class="stack-chip">TypeScript</li>
-            <li class="stack-chip">Angular</li>
-            <li class="stack-chip">React Native</li>
-            <li class="stack-chip">OpenAPI</li>
-            <li class="stack-chip">AWS</li>
-            <li class="stack-chip">OVH</li>
-            <li class="stack-chip">Infomaniak</li>
-            <li class="stack-chip">Docker</li>
-            <li class="stack-chip">Sentry</li>
-            <li class="stack-chip">Factur-X</li>
-            <li class="stack-chip">SuperPDP</li>
-            <li class="stack-chip">Chorus Pro</li>
-            <li class="stack-chip">MangoPay</li>
-            <li class="stack-chip">Dolibarr</li>
-            <li class="stack-chip">INSEE / INPI</li>
-            <li class="stack-chip">URSSAF</li>
-          </ul>
         </div>
       </div>
     </section><!-- End Services -->
@@ -542,48 +521,15 @@
           <p class="section-lead">{{ i18n "situations.content" }}</p>
         </div>
 
+        {{ $situationKeys := slice "tpe-pilotage" "pme-tools" "invoicing" "payments" "api" "fullstack" "infra" "security" "verification" }}
         <div class="row row-situations">
+          {{ range $situationKeys }}
           <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
-            <span class="situation-tag">{{ i18n "situations.invoicing.tag" }}</span>
-            <h3>{{ i18n "situations.invoicing.title" }}</h3>
-            <p>{{ i18n "situations.invoicing.content" }}</p>
+            <span class="situation-tag">{{ i18n (printf "situations.%s.tag" .) }}</span>
+            <h3>{{ i18n (printf "situations.%s.title" .) }}</h3>
+            <p>{{ i18n (printf "situations.%s.content" .) }}</p>
           </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
-            <span class="situation-tag">{{ i18n "situations.payments.tag" }}</span>
-            <h3>{{ i18n "situations.payments.title" }}</h3>
-            <p>{{ i18n "situations.payments.content" }}</p>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
-            <span class="situation-tag">{{ i18n "situations.api.tag" }}</span>
-            <h3>{{ i18n "situations.api.title" }}</h3>
-            <p>{{ i18n "situations.api.content" }}</p>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
-            <span class="situation-tag">{{ i18n "situations.fullstack.tag" }}</span>
-            <h3>{{ i18n "situations.fullstack.title" }}</h3>
-            <p>{{ i18n "situations.fullstack.content" }}</p>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
-            <span class="situation-tag">{{ i18n "situations.infra.tag" }}</span>
-            <h3>{{ i18n "situations.infra.title" }}</h3>
-            <p>{{ i18n "situations.infra.content" }}</p>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
-            <span class="situation-tag">{{ i18n "situations.security.tag" }}</span>
-            <h3>{{ i18n "situations.security.title" }}</h3>
-            <p>{{ i18n "situations.security.content" }}</p>
-          </article></div>
-
-          <div class="col-12 col-md-6 col-xl-4"><article class="situation-card reveal">
-            <span class="situation-tag">{{ i18n "situations.verification.tag" }}</span>
-            <h3>{{ i18n "situations.verification.title" }}</h3>
-            <p>{{ i18n "situations.verification.content" }}</p>
-          </article></div>
+          {{ end }}
 
           <div class="col-12 col-md-6 col-xl-8"><article class="situation-card situation-card--dashed reveal">
             <h3>{{ i18n "situations.custom.title" }}</h3>
@@ -765,7 +711,7 @@
             <p class="eyebrow">{{ i18n "audit.eyebrow" }}</p>
             <h2>{{ i18n "audit.title" }}</h2>
             <p>{{ i18n "audit.content" }}</p>
-            <!--sse--><a class="btn btn-accent" href="{{ .Site.Params.links.mailto }}">{{ i18n "audit.cta" }} {{ partial "icon.html" "arrow-right" }}</a><!--/sse-->
+            <a class="btn btn-accent" href="#contact">{{ i18n "audit.cta" }} {{ partial "icon.html" "arrow-right" }}</a>
           </div>
         </div>
       </div>
@@ -813,10 +759,10 @@
         </div>
 
         {{ $faqGroups := slice
-            (dict "title" "faq.group1-title" "items" (slice 1 2 3))
-            (dict "title" "faq.group2-title" "items" (slice 4 5 6))
-            (dict "title" "faq.group3-title" "items" (slice 7 8 9))
-            (dict "title" "faq.group4-title" "items" (slice 10 11)) }}
+            (dict "title" "faq.group1-title" "items" (slice 1 2))
+            (dict "title" "faq.group2-title" "items" (slice 3 4 5))
+            (dict "title" "faq.group3-title" "items" (slice 6 7 8))
+            (dict "title" "faq.group4-title" "items" (slice 9 10 11)) }}
         <div class="row row-faq">
           {{ range $faqGroups }}
           <div class="col-12 col-xl-6"><div class="faq-group reveal">

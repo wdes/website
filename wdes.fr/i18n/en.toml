@@ -1,6 +1,6 @@
 [index-page]
-desc = "Wdes SAS — Open-source engineering, APIs, electronic invoicing, infrastructure, and AI consulting based in France."
-image-alt = "Wdes SAS — Reliable software, without starting from scratch: talk about your project."
+desc = "Wdes SAS repairs, connects and evolves your existing software: e-invoicing, automation, business steering and maintenance, without starting from scratch."
+image-alt = "Wdes SAS — Repair, connect and evolve your existing software: 1–2-day flash audit."
 
 [menu]
 home = "Home"
@@ -13,13 +13,13 @@ cta = "Get in touch"
 nav-label = "Main navigation"
 
 [hero]
-title-line1 = "Reliable software,"
-title-line2 = "without starting from scratch."
-lead = "Wdes SAS designs, modernises and maintains open-source software, APIs (the bridges between your tools), electronic invoicing, hosting and practical uses of AI. Your business moves forward on a sound foundation."
-cta-primary = "Talk about your project"
-cta-secondary = "See our services"
+title-line1 = "Repair, connect and evolve"
+title-line2 = "your existing software."
+lead = "Wdes SAS works on the tools you already use: electronic invoicing, automating repetitive tasks and steering your business, without rewriting everything. Based in Gourin, Brittany."
+cta-primary = "1–2-day flash audit"
+cta-secondary = "Talk about your project"
 meta-location = "Gourin, Brittany — France"
-meta-focus = "APIs, e-invoicing and AI"
+meta-focus = "E-invoicing, automation and business steering"
 visual-title = "ongoing support"
 visual-status = "In production"
 visual-row1 = "Dependencies up to date"
@@ -44,117 +44,108 @@ repos = "Public repositories"
 
 [problem]
 eyebrow = "Why act"
-title = "Old software doesn't warn you. It just ends up costing you and your technical teams."
-row1-title = "The weight of legacy code"
-row1-text = "Aging code, abandoned components, postponed upgrades: every month of waiting adds to the bill and slows teams down."
-row2-title = "Security requirements"
-row2-text = "Software flaws, risky third-party components, compliance: obligations grow faster than in-house headcount."
-row3-title = "The AI question"
-row3-text = "AI promises a lot. Bolted on in a hurry, without business tests or output checks, it mostly produces errors that are hard to spot."
+title = "What slows your teams down every day."
+row1-title = "Evenings spent cross-checking invoices"
+row1-text = "Quotes, invoices, reminders: the information is scattered across spreadsheets and the accounting tool. You copy, check and chase by hand, and mistakes creep in fast."
+row2-title = "Tools that don't talk to each other"
+row2-text = "In an SME, the CRM, ERP, invoicing and payments each live on their own. The same data is entered several times, errors pile up and indicators arrive too late to react."
+row3-title = "Software that slows everyone down"
+row3-text = "The software ages, gets slow and accumulates security gaps. Developers spend their time putting out fires instead of shipping what creates value."
 
 [principles]
-title = "Engineering work that lasts."
-content = "No empty promises, no fads: a clear method, deliberate technical choices and code another team can pick up."
-reliable-title = "More reliable"
+eyebrow = "Our commitments"
+title = "How we work."
+content = "Explicit technical choices, tested and documented code, and standard tools your team can take over."
+reliable-title = "Tests and code review"
 reliable-text = "Automated tests, code review and continuous integration (CI/CD): every change is checked before it reaches your users."
-maintainable-title = "Simpler to maintain"
-maintainable-text = "Readable, documented and up-to-date code, built to keep running for years."
-open-title = "More open"
-open-text = "Open source by default, built on familiar standards. You are not locked in to a vendor or a provider."
-augmented-title = "Useful with AI"
-augmented-text = "AI is used where it genuinely saves time, framed by rules and business tests."
+maintainable-title = "Documented, maintained code"
+maintainable-text = "Readable, documented and up-to-date code, built to run for years and be picked up by someone else."
+open-title = "Open standards"
+open-text = "Open source by default, on common technologies. You keep ownership of your code and the freedom to change providers."
+augmented-title = "Useful, guarded AI"
+augmented-text = "AI is used where it genuinely saves time, with precise rules and business tests to check the answers."
 
 [services]
 eyebrow = "Services"
-title = "Tailored services, depending on your needs."
-content = "A one-off helping hand or years of support: every mission adapts to how your team is organised."
+title = "Four ways to move forward, depending on your need."
+content = "We start from what already exists and work in stages, according to the size of your team."
 link = "Discuss this need"
-stack-title = "Tools and technologies"
 
-[services.ai]
-title = "AI consulting and integration"
-content = "Integrating language models (LLMs) into your internal tools, with business tests and strict controls to get reliable answers."
+[services.flash]
+title = "Flash audit — 1 to 2 days"
+content = "Code, security, performance or a slow API: a written assessment and a prioritised action plan, with no heavy commitment."
+link = "See the flash audit"
 
-[services.dev]
-title = "Software and API development"
-content = "REST APIs in PHP/Laravel and Rust, Angular back-offices, React Native mobile apps, integration kits (SDKs) and push, SMS or Slack alerts."
+[services.steer]
+title = "Save time and steer your business"
+content = "Electronic invoicing (Factur-X, SuperPDP, Chorus Pro), configuring Dolibarr or your own business software, supplier checks (INSEE/INPI, URSSAF) and simple dashboards: pending invoices, payments received, reminders."
 
-[services.einvoicing]
-title = "Electronic invoicing"
-content = "Factur-X invoices (PDF/A-3 with its XML data), submission and tracking on SuperPDP, delivery to Chorus Pro. Proformas, credit notes, purchase orders and Dolibarr configuration."
+[services.connect]
+title = "Connect and automate your tools"
+content = "API bridges between your ERP, CRM, invoicing and payments (MangoPay, SEPA, KYC/KYB), custom internal tools and controlled AI on your data."
 
-[services.payments]
-title = "Payments and identity checks (KYC/KYB)"
-content = "MangoPay integration: SEPA direct debits, strong customer authentication (SCA), segregated wallets, pay-ins, pay-outs and bank transfers. Identity verification for individuals (KYC) and companies (KYB), statements and accounting exports."
-
-[services.verification]
-title = "Partner company verification"
-content = "Lookups in the INSEE/INPI databases (SIREN/SIRET, status, address) and URSSAF vigilance certificate tracking before onboarding a supplier or subcontractor."
-
-[services.lts]
-title = "Long-term maintenance"
-content = "Is legacy software slowing you down? We upgrade it step by step and keep it maintained, without starting from scratch."
-
-[services.infra]
-title = "Infrastructure and hosting"
-content = "AWS (EC2, S3, CloudFront, Lambda), OVH, Infomaniak, 3-2-1 backups (three copies on two media, one of them off-site), Sentry hosting to track errors, deployments and monitoring."
-
-[services.audit]
-title = "Audit and security"
-content = "Code audit, access-rights review and vulnerability fixes, with an action plan ranked by urgency."
-
-[services.team]
-title = "Support for your team"
-content = "Code reviews, planning upcoming changes, extra hands on your development work and handling day-to-day requests, alongside your developers."
+[services.care]
+title = "Take over, secure and run what exists"
+content = "PHP/Laravel and Rust maintenance, progressive upgrades, hosting on AWS, OVH or Infomaniak, 3-2-1 backups, Sentry monitoring, CI/CD and support for your team."
 
 [services.custom-title]
 title = "A need that spans several areas?"
-content = "Audit, migration, maintenance or AI: we take on only what serves you, without making you dependent on a provider or a closed technology."
+content = "Audit, invoicing, automation, maintenance or AI: we put together what is useful, without locking you into a provider or your technical choices."
 link = "Let's talk"
 
 [situations]
 eyebrow = "Real-world cases"
-title = "Seven situations seen in the field."
-content = "Common problems and the answer we put in place. One rule never changes: you stay in control of your technical choices and your providers."
+title = "Concrete situations, and what we put in place."
+content = "Nine situations we come across often. Technical details are on the “Learn more” pages."
+
+[situations.tpe-pilotage]
+tag = "TPE — time and steering"
+title = "“I spend too much time cross-checking quotes, invoices and reminders.”"
+content = "We bring the information together in a simple dashboard: pending invoices, payments received, reminders to send. Electronic invoicing is set up and suppliers are checked automatically, so you no longer enter the same data several times."
+
+[situations.pme-tools]
+tag = "PME — scattered tools"
+title = "“Our sales, invoicing and payments don't talk to each other.”"
+content = "We connect your existing tools with API bridges, without replacing them. Sales trigger invoicing and payments, data is no longer re-keyed and you get up-to-date indicators to steer the business."
 
 [situations.invoicing]
 tag = "Electronic invoicing"
 title = "“Our invoices have to go through an approved platform.”"
-content = "Creating Factur-X invoices (PDF/A-3 with embedded XML, compliant profiles, VAT breakdown, credit notes), submission and tracking of statuses and rejections on SuperPDP, delivery to Chorus Pro, proformas and purchase orders. We also set up Dolibarr's electronic invoicing module."
+content = "We set up end-to-end electronic invoicing: issuing invoices, submission and rejection tracking, delivery to the public platform and configuration of your business software. You stay focused on your customers."
 
 [situations.payments]
-tag = "Payments and KYC/KYB"
+tag = "Payments and identity checks"
 title = "“Our marketplace needs to collect and pay out money.”"
-content = "MangoPay integration: SEPA direct debits, strong customer authentication (SCA), dedicated wallets, pay-ins, pay-outs and bank transfers; fee management, statements and accounting exports. KYC/KYB document checks, hosted flow, expiry tracking and reminders."
+content = "We integrate payments and payouts, with identity checks for individuals and companies and tracking of documents due for renewal. Accounting exports are ready for your accountant."
 
 [situations.api]
 tag = "API and back-end"
-title = "“Our Laravel API is slowing down and making every new feature harder.”"
-content = "Rethinking the data model, migrations, automated tests and static code analysis; OpenAPI documentation; tuning queries, indexes, pagination and exports."
+title = "“Our API is slowing down and every new feature costs more.”"
+content = "We rework the data model, add automated tests, document the API and tune queries. New features become possible again without breaking everything."
 
 [situations.fullstack]
 tag = "Web, mobile and connectors"
-title = "“We need an internal tool, a mobile app or an SDK.”"
-content = "Angular admin interface, website and React Native mobile app, integration kit (SDK) for your customers, push, SMS and Slack notifications."
+title = "“We need an internal tool, a mobile app or an integration kit.”"
+content = "We build the web interface, mobile app or integration kit your customers and teams need, with useful notifications and an easy onboarding."
 
 [situations.infra]
-tag = "Infrastructure"
-title = "“Our deployments need to handle the load.”"
-content = "AWS (EC2, S3, CloudFront, Lambda), OVH, Infomaniak, 3-2-1 backups, hosting a Sentry server, deployment automation and monitoring."
+tag = "Hosting"
+title = "“Our hosting needs to keep up with the load and stay reliable.”"
+content = "We set up hosting, backups and monitoring, then automate deployments so you can ship more often and sleep at night."
 
 [situations.security]
 tag = "Security and reinforcement"
 title = "“We need to secure what exists and take pressure off the team.”"
-content = "Audit, code review, access checks and vulnerability fixes; planning upcoming changes, supporting developers, support and request handling."
+content = "We run the audit, code review and priority fixes, then support your developers day to day so background topics keep moving."
 
 [situations.verification]
 tag = "Company verification"
-title = "“We need to check every partner before adding them.”"
-content = "Research and checks via the INSEE/INPI directory (SIREN/SIRET, name, address, status) and URSSAF vigilance certificate tracking to secure your relationships with suppliers and subcontractors."
+title = "“We need to check a partner before onboarding them.”"
+content = "We check partner companies before onboarding them and track the validity of their certificates, to avoid incomplete or outdated files."
 
 [situations.custom]
 title = "Your case isn't on the list?"
-content = "Every company has its own constraints. Tell us yours: we'll give you an initial technical opinion and the order in which to tackle things."
+content = "Every company has its own constraints. Tell us yours: we'll reply with an initial technical opinion and the order in which to tackle things."
 link = "Let's talk"
 
 [projects]
@@ -201,18 +192,18 @@ url = "https://github.com/sudo-bot/action-pull-request-merge"
 
 [method]
 eyebrow = "Method"
-title = "Move forward step by step, from first assessment to peace of mind."
-step1-title = "Scope"
-step1-text = "Look at what exists, rank risks and set clear goals."
-step2-title = "Build"
-step2-text = "Develop or modernise in small batches, verifiable at every step."
-step3-title = "Harden"
+title = "We work in stages, on what already exists."
+step1-title = "We look at what exists"
+step1-text = "We read the code, test critical paths and list the risks with you."
+step2-title = "We fix in small batches"
+step2-text = "Each batch is tested, shipped and checked before the next. You see progress continuously."
+step3-title = "We add tests and monitoring"
 step3-text = "Adding tests, monitoring and documentation so the software lives without us."
-step4-title = "Outcome"
+step4-title = "What changes"
 step4-text = "A healthier tool, an autonomous team and a controlled budget."
 
 [audit]
-card-eyebrow = "Sample assessment"
+card-eyebrow = "Sample report"
 card-score = "42%"
 card-status = "Being upgraded"
 row1-label = "Dependencies up to date"
@@ -220,10 +211,10 @@ row2-label = "Automated tests"
 row3-label = "Documentation"
 row4-label = "Continuous integration"
 row5-label = "Security alerts"
-eyebrow = "Technical diagnosis"
-title = "Where does your software really stand?"
-content = "Describe your situation: we'll reply with an initial technical opinion and the points to tackle first."
-cta = "Start the conversation"
+eyebrow = "Flash audit"
+title = "A one-to-two-day flash audit to know where you stand."
+content = "On code, security, performance or a slow API: you receive a written report and a prioritised action plan, ready to be carried out by your team or with us. No heavy commitment."
+cta = "Request a flash audit"
 
 [about]
 eyebrow = "About"
@@ -294,7 +285,6 @@ security-title = "Security and contact"
 contact-name = "William Desportes"
 email-label = "Contact email:"
 
-
 [service]
 back = "Back to home"
 breadcrumb-label = "Breadcrumb"
@@ -310,29 +300,49 @@ learn-more = "Learn more"
 eyebrow = "FAQ"
 title = "Your questions, answered."
 content = "Answers to the questions our clients ask most often before starting a project."
-group1-title = "Taking over existing code and staying independent"
-q1 = "Do we have to rewrite everything if our software is several years old?"
-a1 = "Rarely. A full rewrite sounds appealing, but it is expensive, blocks changes for months and introduces a whole new series of bugs, especially if the existing code has no automated tests. We prefer to bring the code up to date in stages: first the dependencies to update and the automated tests, then the parts that really slow your teams down."
-q2 = "Are we tied to Wdes SAS once the project is delivered?"
-a2 = "No. The code is delivered documented, tested and built on common open-source tools (PHP/Laravel, Rust, Angular, Docker). Your in-house team or another provider can take over at any time."
-q3 = "Can you work without interrupting our operations?"
-a3 = "Yes. That is our specialty: working on a live production system, without downtime wherever possible. Changes are split into small batches, tested through continuous integration and deployed continuously (CI/CD, which automatically verifies every change), then delivered to production as part of everyday work, without your users having to suffer them."
-group2-title = "E-invoicing, payments and compliance"
-q4 = "How do you prepare the switch to electronic invoicing?"
-a4 = "We set up Factur-X invoice generation (a PDF/A-3 readable by humans that also carries the XML data read by software), submission and rejection tracking on SuperPDP, delivery to Chorus Pro and configuring the Dolibarr ERP or your own business software."
-q5 = "How do you handle payments and payouts on a marketplace?"
-a5 = "We integrate MangoPay (SEPA direct debits, strong customer authentication SCA, segregated wallets, payouts and accounting exports) as well as identity checks for individuals (KYC) and companies (KYB), with tracking of expiring documents."
-q6 = "Can supplier and subcontractor checks be automated?"
-a6 = "Yes. We check suppliers and subcontractors through the INSEE/INPI registers (SIREN/SIRET, status, address) as well as URSSAF vigilance certificates, with integration into your tooling where needed."
-group3-title = "AI, security and hosting"
-q7 = "How do you prevent AI from making up answers in our tools?"
-a7 = "We never integrate a language model (LLM) without guardrails. Its outputs are constrained by precise rules, based on your data, and checked by automated business tests before reaching your users."
-q8 = "Where is our data hosted and how is it backed up?"
-a8 = "Depending on your requirements, on AWS, OVH or Infomaniak, with backups following the 3-2-1 rule (three copies on two different media, one stored off-site) and error monitoring through a self-hosted Sentry."
-q9 = "Do you work with an existing technical team?"
-a9 = "Yes. We often come in as reinforcement: security audit, code review, technical scoping or handling background topics to relieve your developers day to day."
-group4-title = "Working together: timeline and budget"
-q10 = "How does a project start?"
-a10 = "With a short conversation about your context and priorities. We then send an initial technical opinion and the points to tackle first, followed by a staged proposal, with no multi-year commitment."
-q11 = "Can we start with a small piece of work before committing?"
-a11 = "Yes. A targeted audit, fixing a blocking issue on an API or setting up electronic invoicing are common starting points before considering regular support."
+group1-title = "Starting a project"
+group2-title = "Taking over existing code and staying independent"
+group3-title = "E-invoicing, payments and compliance"
+group4-title = "AI, security and hosting"
+q1 = "Can we start with a small piece of work before committing?"
+a1 = "Yes. The flash audit takes one to two days and covers code, security, performance or a slow API. You receive a written report and a prioritised action plan, ready to be carried out by your team or with us. It is a one-off engagement, with no heavy commitment."
+q2 = "How does a project start?"
+a2 = "With a short conversation about your context and priorities. We then send an initial technical opinion and the points to tackle first, followed by a staged proposal, with no multi-year commitment."
+q3 = "Do we have to rewrite everything if our software is several years old?"
+a3 = "Rarely. A full rewrite sounds appealing, but it is expensive, blocks changes for months and introduces a whole new series of bugs, especially if the existing code has no automated tests. We prefer to bring the code up to date in stages: first the dependencies to update and the automated tests, then the parts that really slow your teams down."
+q4 = "Are we tied to Wdes SAS once the project is delivered?"
+a4 = "No. The code is delivered documented, tested and built on common open-source tools (PHP/Laravel, Rust, Angular, Docker). Your in-house team or another provider can take over at any time."
+q5 = "Can you work without interrupting our operations?"
+a5 = "Yes. That is our specialty: working on a live production system, without downtime wherever possible. Changes are split into small batches, tested through continuous integration and deployed continuously (CI/CD, which automatically verifies every change), then delivered to production as part of everyday work, without your users having to suffer them."
+q6 = "How do you prepare the switch to electronic invoicing?"
+a6 = "We set up end-to-end electronic invoicing: issuing invoices, submission and rejection tracking, delivery to the public platform and configuring the Dolibarr ERP or your own business software. Technical details are on the Electronic invoicing page."
+q7 = "How do you handle payments and payouts on a marketplace?"
+a7 = "We integrate payments and payouts into segregated wallets, with identity checks for individuals (KYC) and companies (KYB) and tracking of expiring documents. Accounting exports are ready for your accountant; technical details are on the Payments and identity checks page."
+q8 = "Can supplier and subcontractor checks be automated?"
+a8 = "Yes. We check suppliers and subcontractors before onboarding them and track the validity of their certificates, with integration into your tooling where needed."
+q9 = "How do you prevent AI from making up answers in our tools?"
+a9 = "We never integrate a language model (LLM) without guardrails. Its outputs are constrained by precise rules, based on your data, and checked by automated business tests before reaching your users."
+q10 = "Where is our data hosted and how is it backed up?"
+a10 = "Depending on your requirements, on AWS, OVH or Infomaniak, with backups following the 3-2-1 rule (three copies on two different media, one stored off-site) and error monitoring through a self-hosted Sentry."
+q11 = "Do you work with an existing technical team?"
+a11 = "Yes. We often come in as reinforcement: security audit, code review, technical scoping or handling background topics to relieve your developers day to day."
+
+[profiles]
+eyebrow = "You are"
+title = "Where do you start?"
+content = "We start from your team size and the tools you already use."
+tpe-title = "Small businesses (TPE)"
+tpe-subtitle = "Owner on their own or a small team, with no developer"
+tpe-need = "You spend your evenings cross-checking quotes, invoices and reminders across spreadsheets."
+tpe-offer = "Electronic invoicing (Factur-X, SuperPDP, Chorus Pro, Dolibarr), automatic supplier checks (INSEE/INPI, URSSAF certificates) and a simple dashboard: pending invoices, payments received, reminders."
+tpe-link = "Talk about it"
+pme-title = "Mid-sized companies (PME)"
+pme-subtitle = "10 to 200 people, disparate business tools, little or no in-house development"
+pme-need = "Your tools don't talk to each other, repetitive tasks pile up and your indicators arrive too late."
+pme-offer = "API bridges between ERP, CRM, invoicing and payments (MangoPay, SEPA, KYC/KYB), custom internal tools, taking over an ageing system without stopping activity, managed hosting (AWS, OVH, Infomaniak, 3-2-1 backups, Sentry) and controlled AI on your internal data."
+pme-link = "Talk about it"
+eti-title = "Mid-caps and large companies"
+eti-subtitle = "Your technical team is already in place"
+eti-need = "You want to try a provider without a heavy commitment, unblock a critical topic or reinforce the team."
+eti-offer = "A one-to-two-day flash audit on code, security, performance or a slow API, with a written report and a prioritised action plan. Next: code review, progressive upgrades (PHP/Laravel, Rust, Angular, React Native), CI/CD and regular support for your developers."
+eti-link = "Request a flash audit"

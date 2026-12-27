@@ -610,6 +610,7 @@ section[id] {
 .hero h1 {
     margin-bottom: 22px;
     color: #fff;
+    text-wrap: balance;
 }
 
 .hero-lead {
@@ -997,6 +998,66 @@ section[id] {
     margin: 0;
     font-size: .93rem;
     color: rgba(255, 255, 255, .62);
+}
+
+/*--------------------------------------------------------------
+# Profiles (TPE / PME / ETI)
+--------------------------------------------------------------*/
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(22px, 2.6vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #fff;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.profile-card:hover {
+    border-color: var(--tint-strong);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+}
+
+.profile-tag {
+    align-self: flex-start;
+    margin-bottom: 14px;
+    padding: .32rem .65rem;
+    border-radius: 999px;
+    background: var(--brand-600);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.profile-subtitle {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: .96rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.profile-need {
+    margin: 0 0 14px;
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+.profile-offer {
+    flex: 1;
+    margin: 0 0 18px;
+    color: var(--body);
+    font-size: .92rem;
+    line-height: 1.65;
+}
+
+.profile-card .link-arrow {
+    align-self: flex-start;
+    margin-top: auto;
 }
 
 /*--------------------------------------------------------------
@@ -2027,7 +2088,8 @@ section[id] {
 .row-modules,
 .row-projects,
 .row-situations,
-.row-faq {
+.row-faq,
+.row-profiles {
     --bs-gutter-x: 20px;
     --bs-gutter-y: 20px;
 }
