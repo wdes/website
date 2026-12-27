@@ -9,6 +9,27 @@
     <meta name="author" content="William Desportes">
     <title>{{ i18n "privacy.page-title" }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
+    {{ $shareURL := printf "%sassets/img/share-%s.png" .Site.BaseURL .Lang }}
+    {{ $ogLocale := dict "fr" "fr_FR" "en" "en_US" }}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@wdesfr" />
+    <meta name="twitter:title" content="{{ i18n "privacy.page-title" }}" />
+    <meta name="twitter:description" content="{{ i18n "privacy.meta-description" }}" />
+    <meta name="twitter:image" content="{{ $shareURL }}" />
+    <meta name="twitter:image:alt" content="{{ i18n "index-page.image-alt" }}" />
+    <meta property="og:site_name" content="Wdes SAS" />
+    <meta property="og:title" content="{{ i18n "privacy.page-title" }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:image" content="{{ $shareURL }}" />
+    <meta property="og:image:alt" content="{{ i18n "index-page.image-alt" }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:description" content="{{ i18n "privacy.meta-description" }}" />
+    <meta property="og:locale" content="{{ index $ogLocale .Lang }}" />
+    {{ range .AllTranslations }}{{ if ne .Language.Lang $.Lang }}
+    <meta property="og:locale:alternate" content="{{ index $ogLocale .Language.Lang }}" />
+    {{ end }}{{ end }}
     {{ range .AllTranslations }}
     <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
     {{ end }}

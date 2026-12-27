@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ .Page.Language.Lang }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Page.Language.Title }}</title>
+    <meta name="description" content="{{ i18n "index-page.desc" }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{ $shareURL := printf "%sassets/img/share-%s.png" .Site.BaseURL .Page.Language.Lang }}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@wdesfr" />
+    <meta name="twitter:title" content="{{ .Page.Language.Title }}" />
+    <meta name="twitter:description" content="{{ i18n "index-page.desc" }}" />
+    <meta name="twitter:image" content="{{ $shareURL }}" />
+    <meta name="twitter:image:alt" content="{{ i18n "index-page.image-alt" }}" />
+    <meta property="og:site_name" content="Wdes SAS" />
+    <meta property="og:title" content="{{ .Page.Language.Title }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:image" content="{{ $shareURL }}" />
+    <meta property="og:image:alt" content="{{ i18n "index-page.image-alt" }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:description" content="{{ i18n "index-page.desc" }}" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+    <meta name="robots" content="noindex, follow">
+</head>
+</html>
