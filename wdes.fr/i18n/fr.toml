@@ -292,3 +292,15 @@ changes-content = "Les utilisateurs en seront toujours informés."
 security-title = "Sécurité et contact"
 contact-name = "William Desportes"
 email-label = "Email de contact :"
+
+
+[service]
+back = "Retour à l'accueil"
+breadcrumb-label = "Fil d'Ariane"
+faq-title = "Questions fréquentes"
+cta-title = "Un projet ou une question ?"
+cta-content = "Décrivez votre situation : nous vous répondons avec un premier avis technique et l'ordre dans lequel agir."
+cta-button = "Parler de votre projet"
+other-title = "Autres services"
+all-services = "Voir tous les services"
+learn-more = "En savoir plus"

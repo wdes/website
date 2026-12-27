@@ -292,3 +292,15 @@ changes-content = "Users will always be informed."
 security-title = "Security and contact"
 contact-name = "William Desportes"
 email-label = "Contact email:"
+
+
+[service]
+back = "Back to home"
+breadcrumb-label = "Breadcrumb"
+faq-title = "Frequently asked questions"
+cta-title = "A project or a question?"
+cta-content = "Tell us about your situation: we will reply with an initial technical opinion and the order in which to act."
+cta-button = "Talk about your project"
+other-title = "Other services"
+all-services = "See all services"
+learn-more = "Learn more"

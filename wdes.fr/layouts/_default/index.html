@@ -43,15 +43,25 @@
     {{ $personID := "https://williamdes.eu/#person" }}
     {{ $logoURL := printf "%sassets/logo/wdes_1024x1024.png" .Site.BaseURL }}
     {{ $serviceKeys := slice "ai" "dev" "einvoicing" "payments" "verification" "lts" "infra" "audit" "team" }}
+    {{ $servicePaths := dict
+        "einvoicing" "/services/facturation-electronique"
+        "payments" "/services/paiements-kyc"
+        "lts" "/services/support-long-terme" }}
     {{ $serviceItems := slice }}
     {{ range $serviceKeys }}
-      {{ $serviceItems = $serviceItems | append (dict
+      {{ $item := dict
           "@type" "Service"
           "@id" (printf "%s#service-%s" $.Permalink .)
           "name" (i18n (printf "services.%s.title" .))
           "description" (i18n (printf "services.%s.content" .))
           "provider" (dict "@id" $orgID)
-          "areaServed" (dict "@type" "Country" "name" "France")) }}
+          "areaServed" (dict "@type" "Country" "name" "France") }}
+      {{ with index $servicePaths . }}
+        {{ with $.Site.GetPage . }}
+          {{ $item = merge $item (dict "url" .Permalink) }}
+        {{ end }}
+      {{ end }}
+      {{ $serviceItems = $serviceItems | append $item }}
     {{ end }}
     {{ $faqKeys := slice "invoicing" "payments" "api" "fullstack" "infra" "security" "verification" }}
     {{ $questions := slice }}
@@ -421,14 +431,24 @@
             <span class="module-icon">{{ partial "icon.html" "doc" }}</span>
             <h3>{{ i18n "services.einvoicing.title" }}</h3>
             <p>{{ i18n "services.einvoicing.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+            <div class="module-card-links">
+              <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+              {{ with .Site.GetPage "/services/facturation-electronique" }}
+              <a class="link-arrow" href="{{ .RelPermalink }}">{{ i18n "service.learn-more" }} {{ partial "icon.html" "arrow-right" }}</a>
+              {{ end }}
+            </div>
           </article></div>
 
           <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
             <span class="module-icon">{{ partial "icon.html" "card" }}</span>
             <h3>{{ i18n "services.payments.title" }}</h3>
             <p>{{ i18n "services.payments.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+            <div class="module-card-links">
+              <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+              {{ with .Site.GetPage "/services/paiements-kyc" }}
+              <a class="link-arrow" href="{{ .RelPermalink }}">{{ i18n "service.learn-more" }} {{ partial "icon.html" "arrow-right" }}</a>
+              {{ end }}
+            </div>
           </article></div>
 
           <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">
@@ -442,7 +462,12 @@
             <span class="module-icon">{{ partial "icon.html" "refresh" }}</span>
             <h3>{{ i18n "services.lts.title" }}</h3>
             <p>{{ i18n "services.lts.content" }}</p>
-            <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+            <div class="module-card-links">
+              <a class="link-arrow" href="#contact">{{ i18n "services.link" }} {{ partial "icon.html" "arrow-right" }}</a>
+              {{ with .Site.GetPage "/services/support-long-terme" }}
+              <a class="link-arrow" href="{{ .RelPermalink }}">{{ i18n "service.learn-more" }} {{ partial "icon.html" "arrow-right" }}</a>
+              {{ end }}
+            </div>
           </article></div>
 
           <div class="col-12 col-md-6 col-xl-4"><article class="module-card reveal">

@@ -1167,6 +1167,7 @@ section[id] {
     background: var(--tint);
 }
 
+
 /*--------------------------------------------------------------
 # Projects
 --------------------------------------------------------------*/
@@ -1703,6 +1704,216 @@ section[id] {
 
 .legal-back {
     margin-top: 8px;
+}
+
+/*--------------------------------------------------------------
+# Service pages
+--------------------------------------------------------------*/
+.page-service {
+    background: var(--tint);
+}
+
+.service-main h1 {
+    margin-bottom: 12px;
+}
+
+.service-lead {
+    max-width: 760px;
+    margin: 0 0 28px;
+    color: var(--body);
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.service-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.service-breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.service-breadcrumb li + li::before {
+    content: "/";
+    color: var(--muted);
+    opacity: .6;
+}
+
+.service-breadcrumb a {
+    color: var(--brand-600);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.service-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.service-breadcrumb [aria-current="page"] {
+    color: var(--muted);
+}
+
+.service-card h2 {
+    margin: 28px 0 12px;
+    font-size: 1.25rem;
+}
+
+.service-card h2:first-child {
+    margin-top: 0;
+}
+
+.service-card h3 {
+    margin: 20px 0 8px;
+    font-size: 1.02rem;
+}
+
+.service-card p {
+    line-height: 1.7;
+}
+
+.service-card ul,
+.service-card ol {
+    margin: 0 0 16px;
+    padding-left: 1.25rem;
+    color: var(--body);
+    line-height: 1.7;
+}
+
+.service-card ul {
+    list-style: disc;
+}
+
+.service-card ol {
+    list-style: decimal;
+}
+
+.service-card li {
+    margin-bottom: 8px;
+}
+
+.service-card li::marker {
+    color: var(--brand-600);
+}
+
+.service-card strong {
+    color: var(--ink);
+}
+
+.service-faq h2 {
+    margin-bottom: 20px;
+}
+
+.service-faq-item {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+}
+
+.service-faq-item:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.service-faq-item:last-child {
+    padding-bottom: 0;
+}
+
+.service-faq-item h3 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    color: var(--ink);
+}
+
+.service-faq-item p {
+    margin: 0;
+    color: var(--body);
+    line-height: 1.7;
+}
+
+.service-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--brand-700), var(--brand-600));
+    color: #fff;
+}
+
+.service-cta h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.35rem;
+}
+
+.service-cta p {
+    margin: 0;
+    color: rgba(255, 255, 255, .86);
+    line-height: 1.6;
+}
+
+.service-cta .btn-accent {
+    margin-top: 6px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.service-cta .btn-accent:hover {
+    text-decoration: none;
+}
+
+.service-other h2 {
+    margin-bottom: 16px;
+}
+
+.service-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.service-links li {
+    margin: 0;
+}
+
+.service-links .link-arrow {
+    color: var(--brand-700);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.module-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 18px;
+}
+
+@media (max-width: 640px) {
+    .service-main h1 {
+        font-size: 1.9rem;
+        line-height: 1.15;
+    }
+
+    .service-main .legal-card {
+        border-radius: 18px;
+    }
+
+    .service-breadcrumb ol {
+        margin-bottom: 16px;
+    }
 }
 
 /*--------------------------------------------------------------

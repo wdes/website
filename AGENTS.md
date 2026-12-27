@@ -21,9 +21,9 @@ Guidance for AI coding agents working in this repository.
     ├── config.toml
     ├── archetypes/
     ├── assets/             # style.scss + main.js + vendor/ (Bootstrap SCSS, AOS, MDI, font-mfizz), compiled & fingerprinted by Hugo
-    ├── content/            # _index.md (home), legal.{fr,en}.md, app-privacy-policy.fr.md
+    ├── content/            # _index.md (home), legal.{fr,en}.md, app-privacy-policy.{fr,en}.md, services/*.md
     ├── i18n/               # fr.toml, en.toml — all UI strings live here
-    ├── layouts/_default/   # index.html (home), legal.html, app-privacy-policy.html
+    ├── layouts/_default/   # index.html (home), legal.html, app-privacy-policy.html, service.html
     ├── layouts/partials/   # icon.html (inline SVG set), logo-mark.html (recolourable W mark)
     ├── static/             # served as-is (favicon, robots.txt, /static/assets/{img,logo,vendor}, /static/vendor)
     └── public/             # build output (gitignored)
@@ -145,6 +145,13 @@ The CI workflow runs `make build`, then copies `wdes.fr/public/*` onto the
   ```
   Then add `layouts/_default/<layout-name>.html`.
 - Home page front matter is in `content/_index.md` (`layout: index`).
+- Service landing pages live in `content/services/<name>.{fr,en}.md` with
+  `layout: service`, a per-language `slug` (FR and EN URLs differ) and a
+  shared `translationKey`. Their section index files
+  (`content/services/_index.{fr,en}.md`) set `build.render: never` and
+  `build.list: never` so `/services/` itself is not rendered. The `faq` front
+  matter array feeds both the visible FAQ and the `FAQPage` JSON-LD (keep the
+  two in sync).
 - New translation strings → both `i18n/en.toml` and `i18n/fr.toml`.
 
 ## Things not to do
