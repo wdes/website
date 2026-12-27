@@ -18,7 +18,7 @@
 - Paiements et contrôle d'identité (KYC/KYB) : MangoPay, SEPA, SCA, wallets, payins/payouts, vérification d'identité. FR : https://wdes.fr/fr/services/paiements-kyc/ — EN : https://wdes.fr/en/services/payments-kyc/
 - Vérification d'entreprises partenaires : annuaire INSEE/INPI (SIREN/SIRET), attestation de vigilance URSSAF.
 - Maintenance longue durée : mise à niveau progressive et maintenance de logiciels anciens. FR : https://wdes.fr/fr/services/support-long-terme/ — EN : https://wdes.fr/en/services/long-term-support/
-- Infrastructure et hébergement : AWS, OVH, sauvegardes 3-2-1, Sentry, mises en ligne, supervision.
+- Infrastructure et hébergement : AWS, OVH, Infomaniak, sauvegardes 3-2-1, Sentry, mises en ligne, supervision.
 - Audit et sécurité : audit du code, contrôle des accès, correction des failles.
 - Appui à votre équipe : relecture de code, renfort sur les développements, traitement des demandes.
 

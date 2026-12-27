@@ -19,7 +19,7 @@ faq:
 
 ## En bref
 
-Wdes SAS intègre les paiements et le contrôle d'identité dans votre plateforme : encaissement des clients, cantonnement des fonds, reversement aux vendeurs et vérification des particuliers (KYC) comme des sociétés (KYB).
+Wdes SAS intègre les paiements et le contrôle d'identité dans votre plateforme : encaissement des clients, cloisonnement des fonds, reversement aux vendeurs et vérification des particuliers (KYC) comme des sociétés (KYB).
 
 ## Ce que nous prenons en charge
 

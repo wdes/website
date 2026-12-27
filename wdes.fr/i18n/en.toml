@@ -97,7 +97,7 @@ content = "Is legacy software slowing you down? We upgrade it step by step and k
 
 [services.infra]
 title = "Infrastructure and hosting"
-content = "AWS (EC2, S3, CloudFront, Lambda), OVH, 3-2-1 backups (three copies on two media, one of them off-site), Sentry hosting to track errors, deployments and monitoring."
+content = "AWS (EC2, S3, CloudFront, Lambda), OVH, Infomaniak, 3-2-1 backups (three copies on two media, one of them off-site), Sentry hosting to track errors, deployments and monitoring."
 
 [services.audit]
 title = "Audit and security"
@@ -140,7 +140,7 @@ content = "Angular admin interface, website and React Native mobile app, integra
 [situations.infra]
 tag = "Infrastructure"
 title = "“Our deployments need to handle the load.”"
-content = "AWS (EC2, S3, CloudFront, Lambda), OVH, 3-2-1 backups, hosting a Sentry server, deployment automation and monitoring."
+content = "AWS (EC2, S3, CloudFront, Lambda), OVH, Infomaniak, 3-2-1 backups, hosting a Sentry server, deployment automation and monitoring."
 
 [situations.security]
 tag = "Security and reinforcement"
@@ -312,23 +312,23 @@ title = "Your questions, answered."
 content = "Answers to the questions our clients ask most often before starting a project."
 group1-title = "Taking over existing code and staying independent"
 q1 = "Do we have to rewrite everything if our software is several years old?"
-a1 = "Rarely. A full rewrite is expensive and blocks changes for months. We prefer to bring the code up to date in stages: first the dependencies to update and the automated tests, then the parts that really slow your teams down."
+a1 = "Rarely. A full rewrite sounds appealing, but it is expensive, blocks changes for months and introduces a whole new series of bugs, especially if the existing code has no automated tests. We prefer to bring the code up to date in stages: first the dependencies to update and the automated tests, then the parts that really slow your teams down."
 q2 = "Are we tied to Wdes SAS once the project is delivered?"
 a2 = "No. The code is delivered documented, tested and built on common open-source tools (PHP/Laravel, Rust, Angular, Docker). Your in-house team or another provider can take over at any time."
 q3 = "Can you work without interrupting our operations?"
-a3 = "Yes. Changes are split into small batches, checked by continuous integration and delivery (CI/CD, which automatically verifies every change), then rolled out progressively and monitored."
+a3 = "Yes. That is our specialty: working on a live production system, without downtime wherever possible. Changes are split into small batches, checked by continuous integration and delivery (CI/CD, which automatically verifies every change), then delivered to production as part of everyday work, without your users having to suffer them."
 group2-title = "E-invoicing, payments and compliance"
 q4 = "How do you prepare the switch to electronic invoicing?"
-a4 = "We set up Factur-X invoice generation (a PDF/A-3 readable by humans that also carries the XML data read by software), submission and rejection tracking on SuperPDP, delivery to Chorus Pro and Dolibarr configuration if you use it."
+a4 = "We set up Factur-X invoice generation (a PDF/A-3 readable by humans that also carries the XML data read by software), submission and rejection tracking on SuperPDP, delivery to Chorus Pro and configuring the Dolibarr ERP or your own business software."
 q5 = "How do you handle payments and payouts on a marketplace?"
-a5 = "We integrate MangoPay (SEPA direct debits, strong customer authentication SCA, dedicated wallets, payouts and accounting exports) as well as identity checks for individuals (KYC) and companies (KYB), with tracking of expiring documents."
+a5 = "We integrate MangoPay (SEPA direct debits, strong customer authentication SCA, segregated wallets, payouts and accounting exports) as well as identity checks for individuals (KYC) and companies (KYB), with tracking of expiring documents."
 q6 = "Can supplier and subcontractor checks be automated?"
-a6 = "Yes. We check suppliers and subcontractors through the INSEE/INPI registers (SIREN/SIRET, status, address) and track URSSAF vigilance certificates, with integration into your tooling where needed."
+a6 = "Yes. We check suppliers and subcontractors through the INSEE/INPI registers (SIREN/SIRET, status, address) as well as URSSAF vigilance certificates, with integration into your tooling where needed."
 group3-title = "AI, security and hosting"
 q7 = "How do you prevent AI from making up answers in our tools?"
 a7 = "We never integrate a language model (LLM) without guardrails. Its outputs are constrained by precise rules, based on your data, and checked by automated business tests before reaching your users."
 q8 = "Where is our data hosted and how is it backed up?"
-a8 = "Depending on your requirements, on AWS or OVH, with backups following the 3-2-1 rule (three copies on two different media, one stored off-site) and error monitoring through a self-hosted Sentry."
+a8 = "Depending on your requirements, on AWS, OVH or Infomaniak, with backups following the 3-2-1 rule (three copies on two different media, one stored off-site) and error monitoring through a self-hosted Sentry."
 q9 = "Do you work with an existing technical team?"
 a9 = "Yes. We often come in as reinforcement: security audit, code review, technical scoping or handling background topics to relieve your developers day to day."
 group4-title = "Working together: timeline and budget"
