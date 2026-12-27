@@ -1,6 +1,6 @@
 [index-page]
 desc = "Wdes SAS — Open-source engineering, APIs, electronic invoicing, infrastructure, and AI consulting based in France."
-image-alt = "Wdes SAS — Solid software, without starting over: talk about your project."
+image-alt = "Wdes SAS — Reliable software, without starting from scratch: talk about your project."
 
 [menu]
 home = "Home"
@@ -13,8 +13,8 @@ cta = "Get in touch"
 nav-label = "Main navigation"
 
 [hero]
-title-line1 = "Solid software,"
-title-line2 = "without starting over."
+title-line1 = "Reliable software,"
+title-line2 = "without starting from scratch."
 lead = "Wdes SAS designs, modernises and maintains open-source software, APIs (the bridges between your tools), electronic invoicing, hosting and practical uses of AI. Your business moves forward on a sound foundation."
 cta-primary = "Talk about your project"
 cta-secondary = "See our services"
