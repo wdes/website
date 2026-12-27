@@ -1169,6 +1169,54 @@ section[id] {
 
 
 /*--------------------------------------------------------------
+# FAQ
+--------------------------------------------------------------*/
+.faq-group {
+    height: 100%;
+    padding: clamp(22px, 2.6vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #fff;
+}
+
+.faq-group > h3 {
+    margin: 0 0 14px;
+    color: var(--brand-600);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.faq-item {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+}
+
+.faq-item:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.faq-item:last-child {
+    padding-bottom: 0;
+}
+
+.faq-item h4 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.faq-item p {
+    margin: 0;
+    color: var(--body);
+    font-size: .94rem;
+    line-height: 1.7;
+}
+
+/*--------------------------------------------------------------
 # Projects
 --------------------------------------------------------------*/
 .project-card {
@@ -1978,7 +2026,8 @@ section[id] {
 
 .row-modules,
 .row-projects,
-.row-situations {
+.row-situations,
+.row-faq {
     --bs-gutter-x: 20px;
     --bs-gutter-y: 20px;
 }

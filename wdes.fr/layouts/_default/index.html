@@ -73,9 +73,17 @@
               "@type" "Answer"
               "text" (i18n (printf "situations.%s.content" .)))) }}
     {{ end }}
+    {{ range seq 1 11 }}
+      {{ $questions = $questions | append (dict
+          "@type" "Question"
+          "name" (i18n (printf "faq.q%d" .))
+          "acceptedAnswer" (dict
+              "@type" "Answer"
+              "text" (i18n (printf "faq.a%d" .)))) }}
+    {{ end }}
     <script type="application/ld+json">
     {{- $org := dict
-        "@type" "ProfessionalService"
+        "@type" "Organization"
         "@id" $orgID
         "name" "Wdes SAS"
         "legalName" "WDES SAS"
@@ -794,6 +802,36 @@
       </div>
     </section><!-- End About -->
 
+    <!-- ======= FAQ ======= -->
+    <section class="section section--tint faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{{ i18n "faq.eyebrow" }}</p>
+          <h2>{{ i18n "faq.title" }}</h2>
+          <p class="section-lead">{{ i18n "faq.content" }}</p>
+        </div>
+
+        {{ $faqGroups := slice
+            (dict "title" "faq.group1-title" "items" (slice 1 2 3))
+            (dict "title" "faq.group2-title" "items" (slice 4 5 6))
+            (dict "title" "faq.group3-title" "items" (slice 7 8 9))
+            (dict "title" "faq.group4-title" "items" (slice 10 11)) }}
+        <div class="row row-faq">
+          {{ range $faqGroups }}
+          <div class="col-12 col-xl-6"><div class="faq-group reveal">
+            <h3>{{ i18n .title }}</h3>
+            {{ range .items }}
+            <article class="faq-item">
+              <h4>{{ i18n (printf "faq.q%d" .) }}</h4>
+              <p>{{ i18n (printf "faq.a%d" .) }}</p>
+            </article>
+            {{ end }}
+          </div></div>
+          {{ end }}
+        </div>
+      </div>
+    </section><!-- End FAQ -->
+
     <!-- ======= Contact band ======= -->
     <section class="cta-band" id="contact">
       <div class="container">
@@ -831,6 +869,7 @@
             <li><a href="#services">{{ i18n "menu.services" }}</a></li>
             <li><a href="#projects">{{ i18n "menu.projects" }}</a></li>
             <li><a href="#about">{{ i18n "menu.about" }}</a></li>
+            <li><a href="#faq">{{ i18n "menu.faq" }}</a></li>
             <li><a href="#contact">{{ i18n "menu.contact" }}</a></li>
           </ul>
         </div>
