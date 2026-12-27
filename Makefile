@@ -2,6 +2,7 @@ IMAGE="ghcr.io/gohugoio/hugo:v0.170.1"
 
 CONTAINER_NAME="wdes.fr"
 PROJECT_NAME="wdes.fr"
+PORT ?= 8111
 
 version:
 	docker run --name ${CONTAINER_NAME} --rm -it ${IMAGE} --version
@@ -13,7 +14,7 @@ build:
 	docker run --name ${CONTAINER_NAME} --rm -v $(PWD):/app --workdir /app/${PROJECT_NAME} ${IMAGE} build
 
 serve:
-	docker run --name ${CONTAINER_NAME} --rm -v $(PWD):/app -p 8111:8111 --workdir /app/${PROJECT_NAME} ${IMAGE} serve --bind 0.0.0.0 --port 8111 --baseURL localhost
+	docker run --name ${CONTAINER_NAME} --rm -v $(PWD):/app -p $(PORT):$(PORT) --workdir /app/${PROJECT_NAME} ${IMAGE} serve --bind 0.0.0.0 --port $(PORT) --baseURL localhost
 
 fix-perms:
 	find ./ -type d -exec chmod 0777 {} \;
