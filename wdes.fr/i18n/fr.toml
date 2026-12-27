@@ -1,104 +1,253 @@
 [index-page]
-desc = "Wdes SAS — Ingénierie open-source, infrastructure et conseil en IA, basée en France."
-
-[head]
-title = "Bienvenue chez Wdes SAS"
-typed-strings = "Outils open-source, Conseil en IA, Rust &amp; PHP, Infrastructure, Support à long terme"
+desc = "Wdes SAS — Ingénierie open-source, API, facturation électronique, infrastructure et conseil en IA, basée en France."
+image-alt = "Logo de Wdes SAS"
 
 [menu]
 home = "Accueil"
 about = "À propos"
-projects = "Projets"
 services = "Services"
+projects = "Projets"
 contact = "Contact"
+cta = "Écrivez-nous"
+nav-label = "Navigation principale"
 
-[about]
-header = "À propos de Wdes SAS"
-content = """
-Wdes SAS est une entreprise française spécialisée dans le logiciel open-source, l'ingénierie d'infrastructure et le conseil en IA.
-Nous développons des outils en <strong>Rust</strong> et <strong>PHP</strong>, et nous réalisons du <strong>packaging Debian</strong> pour des milliers d'utilisateurs dans le monde.<br>
-Wdes ® est une marque déposée à l'<a href="https://data.inpi.fr/marques/FR4828955?q=Wdes#FR4828955" target="_blank" rel="noopener">INPI</a>.
-"""
+[hero]
+title-line1 = "Des logiciels solides,"
+title-line2 = "sans tout refaire à zéro."
+lead = "Wdes SAS conçoit, modernise et entretient des logiciels open-source, des API (les passerelles entre vos outils), la facturation électronique, l'hébergement et des usages utiles de l'IA. Votre entreprise avance sur une base saine."
+cta-primary = "Parler de votre projet"
+cta-secondary = "Voir nos services"
+meta-location = "Gourin, Bretagne — France"
+meta-focus = "API, facturation électronique et IA"
+visual-title = "suivi dans la durée"
+visual-status = "En production"
+visual-row1 = "Dépendances à jour"
+visual-row2 = "Tests automatisés"
+visual-row3 = "Supervision active"
+
+[ecosystem]
+eyebrow = "Des logiciels libres éprouvés au quotidien"
+
+[stats]
+eyebrow = "Qui sommes-nous"
+title = "Le logiciel libre, pratiqué à grande échelle"
+content = "Wdes SAS écrit et entretient des outils open-source, des infrastructures et des services d'IA utilisés par des équipes partout dans le monde."
+link = "Voir nos projets"
+proof-title = "Ce que ça montre"
+proof-content = "Nos outils CI/CD (qui testent et publient le code automatiquement) servent aussi à la communauté : sorties de versions, relecture des modifications, sécurité et entretien courant."
+proof-label = "Actions GitHub publiées"
+
+[numbers]
+years = "Années d'activité"
+repos = "Dépôts publics"
+
+[problem]
+eyebrow = "Pourquoi agir"
+title = "Un vieux logiciel ne prévient pas. Il finit par coûter cher à vous et à vos équipes techniques."
+row1-title = "Le poids de l'existant (code legacy)"
+row1-text = "Code vieillissant, composants abandonnés, mises à jour repoussées : chaque mois d'attente alourdit la facture et ralentit les équipes."
+row2-title = "Les exigences de sécurité"
+row2-text = "Failles logicielles, composants tiers à risque, conformité : les obligations montent plus vite que les effectifs internes."
+row3-title = "Le sujet de l'IA"
+row3-text = "L'IA promet beaucoup. Branchée à la va-vite, sans tests métier ni contrôle des réponses, elle fabrique surtout des erreurs difficiles à repérer."
+
+[principles]
+title = "Un travail d'ingénieur qui dure."
+content = "Pas de promesses en l'air ni d'effets de mode : une méthode claire, des choix techniques assumés et un code qu'une autre équipe peut reprendre."
+reliable-title = "Plus fiable"
+reliable-text = "Tests automatisés, relecture du code et intégration continue (CI/CD) : chaque changement est vérifié avant d'arriver chez vos utilisateurs."
+maintainable-title = "Plus simple à entretenir"
+maintainable-text = "Un code lisible, documenté et tenu à jour, prévu pour tourner plusieurs années."
+open-title = "Plus ouvert"
+open-text = "Open-source par défaut, bâti sur des standards connus. Vous n'êtes enfermé ni chez un éditeur, ni chez un prestataire."
+augmented-title = "Utile avec l'IA"
+augmented-text = "L'IA sert là où elle fait vraiment gagner du temps, encadrée par des règles et des tests métier."
+
+[services]
+eyebrow = "Services"
+title = "Des prestations à la carte, selon vos besoins."
+content = "Coup de main ponctuel ou suivi sur plusieurs années : chaque mission s'adapte à l'organisation de votre équipe."
+link = "Discuter de ce besoin"
+stack-title = "Outils et technologies"
+
+[services.ai]
+title = "Conseil et intégration IA"
+content = "Intégration de modèles de langage (LLM) dans vos outils internes, avec des tests métier et des contrôles stricts pour obtenir des réponses fiables."
+
+[services.dev]
+title = "Développement logiciel et API"
+content = "API REST en PHP/Laravel et Rust, back-office Angular, applications mobiles React Native, kits d'intégration (SDK) et alertes push, SMS ou Slack."
+
+[services.einvoicing]
+title = "Facturation électronique"
+content = "Factures Factur-X (PDF/A-3 accompagné de ses données XML), dépôt et suivi sur SuperPDP, envoi vers Chorus Pro. Proformas, avoirs, bons de commande et paramétrage de Dolibarr."
+
+[services.payments]
+title = "Paiements et contrôle d'identité (KYC/KYB)"
+content = "Intégration MangoPay : prélèvements SEPA, authentification forte (SCA), portefeuilles cantonnés (wallets), encaissements, reversements et virements. Vérification d'identité des particuliers (KYC) et des sociétés (KYB), relevés et exports comptables."
+
+[services.verification]
+title = "Vérification d'entreprises partenaires"
+content = "Interrogation des bases INSEE/INPI (SIREN/SIRET, statut, adresse) et suivi de l'attestation de vigilance URSSAF avant de référencer un fournisseur ou un sous-traitant."
+
+[services.lts]
+title = "Maintenance longue durée"
+content = "Un logiciel ancien freine votre activité ? Nous le mettons à niveau par étapes et assurons son suivi, sans repartir d'une feuille blanche."
+
+[services.infra]
+title = "Infrastructure et hébergement"
+content = "AWS (EC2, S3, CloudFront, Lambda), OVH, sauvegardes selon la règle 3-2-1 (trois copies sur deux supports, dont une ailleurs), hébergement de Sentry pour suivre les erreurs, mises en ligne et supervision."
+
+[services.audit]
+title = "Audit et sécurité"
+content = "Audit du code, contrôle des droits d'accès et correction des failles, avec un plan d'action classé par urgence."
+
+[services.team]
+title = "Appui à votre équipe"
+content = "Relecture de code, préparation des évolutions, renfort sur vos développements et traitement des demandes courantes, aux côtés de vos développeurs."
+
+[services.custom-title]
+title = "Un besoin à cheval sur plusieurs sujets ?"
+content = "Audit, migration, entretien ou IA : nous prenons uniquement ce qui vous sert, sans vous rendre dépendant d'un prestataire ou d'une technologie fermée."
+link = "Parlons-en"
+
+[situations]
+eyebrow = "Cas concrets"
+title = "Sept situations vues sur le terrain."
+content = "Des problèmes fréquents et la réponse que nous mettons en place. Une règle ne bouge pas : vous gardez la main sur vos choix techniques et vos prestataires."
+
+[situations.invoicing]
+tag = "Facturation électronique"
+title = "« Nos factures doivent passer par une plateforme agréée. »"
+content = "Création de factures Factur-X (PDF/A-3 avec XML intégré, profils conformes, détail de TVA, avoirs), dépôt et suivi des statuts et rejets sur SuperPDP, envoi vers Chorus Pro, proformas et bons de commande. Nous réglons aussi le module de facturation électronique de Dolibarr."
+
+[situations.payments]
+tag = "Paiements et KYC/KYB"
+title = "« Notre place de marché doit encaisser et reverser de l'argent. »"
+content = "Intégration MangoPay : prélèvements SEPA, authentification forte (SCA), portefeuilles dédiés, encaissements, reversements et virements ; gestion des frais, relevés et exports comptables. Contrôle des justificatifs KYC/KYB, parcours hébergé, suivi des dates d'expiration et relances."
+
+[situations.api]
+tag = "API et back-end"
+title = "« Notre API Laravel ralentit et complique chaque nouveauté. »"
+content = "Remise à plat des données, migrations, tests automatisés et analyse statique du code ; documentation OpenAPI ; réglage des requêtes, des index, de la pagination et des exports."
+
+[situations.fullstack]
+tag = "Web, mobile et connecteurs"
+title = "« Il nous faut un outil interne, une application mobile ou un SDK. »"
+content = "Interface d'administration Angular, site web et application mobile React Native, kit d'intégration (SDK) pour vos clients, notifications push, SMS et Slack."
+
+[situations.infra]
+tag = "Infrastructure"
+title = "« Nos mises en ligne doivent tenir la charge. »"
+content = "AWS (EC2, S3, CloudFront, Lambda), OVH, sauvegardes 3-2-1, hébergement d'un serveur Sentry, automatisation des mises en ligne et supervision."
+
+[situations.security]
+tag = "Sécurité et renfort"
+title = "« Nous devons sécuriser l'existant et soulager l'équipe. »"
+content = "Audit, relecture de code, vérification des accès et correction des failles ; préparation des évolutions, accompagnement des développeurs, support et traitement des demandes."
+
+[situations.verification]
+tag = "Vérification d'entreprise"
+title = "« Nous devons contrôler chaque partenaire avant de l'ajouter. »"
+content = "Recherche et contrôle via l'annuaire INSEE/INPI (SIREN/SIRET, nom, adresse, statut) et suivi de l'attestation de vigilance URSSAF pour sécuriser vos relations avec vos fournisseurs et sous-traitants."
+
+[situations.custom]
+title = "Votre cas n'est pas dans la liste ?"
+content = "Chaque entreprise a ses contraintes. Expliquez-nous les vôtres : nous vous donnons un premier avis technique et l'ordre dans lequel agir."
+link = "Parlons-en"
 
 [projects]
+eyebrow = "Open-source"
 header = "Projets phares"
-content = "Des outils open-source utilisés par des développeurs dans le monde entier"
+content = "Des logiciels libres utilisés par des développeurs dans le monde entier."
+link = "Voir le projet"
 
 [projects.doctum]
 title = "Doctum"
-desc = "Générateur de documentation d'API PHP, fork de Sami activement maintenu."
+desc = "Générateur de documentation d'API PHP, suite de Sami entretenue activement."
 lang = "PHP"
 url = "https://github.com/code-lts/doctum"
 
 [projects.mail-autodiscover]
 title = "Mail Autodiscover"
-desc = "Image Docker en Rust pour la configuration dynamique Autodiscover &amp; Autoconfig. Compatible Outlook, Thunderbird, Apple, Android."
+desc = "Image Docker écrite en Rust pour configurer automatiquement les messageries (Outlook, Thunderbird, Apple, Android)."
 lang = "Rust"
 url = "https://github.com/wdes/mail-autodiscover-autoconfig"
 
 [projects.security]
 title = "Outils de sécurité"
-desc = "Outils d'audit de sécurité et de gestion des vulnérabilités écrits en Rust."
+desc = "Utilitaires d'audit de sécurité et de suivi des failles écrits en Rust."
 lang = "Rust"
 url = "https://github.com/wdes/security"
 
 [projects.phpmyadmin]
 title = "phpMyAdmin"
-desc = "L'outil d'administration MySQL/MariaDB en ligne de référence. Nous assurons la maintenance et les releases."
+desc = "L'outil web de référence pour gérer des bases MySQL et MariaDB. Nous participons à son entretien et à la sortie des versions."
 lang = "PHP"
 url = "https://www.phpmyadmin.net/"
 
 [projects.debian]
 title = "Mainteneur Debian"
-desc = "Mainteneur officiel de paquets Debian — packaging et maintenance de logiciels dans l'archive Debian pour des millions d'utilisateurs."
+desc = "Mainteneur officiel de paquets Debian : mise en paquet et suivi de logiciels dans l'archive Debian, utilisée par des millions de personnes."
 lang = "Debian"
 url = "https://qa.debian.org/developer.php?login=williamdes@wdes.fr"
 
 [projects.action-pr-merge]
 title = "Action PR Merge"
-desc = "Une Action GitHub écrite en Rust pour fusionner automatiquement les pull requests lorsqu'un label spécifique est ajouté."
+desc = "GitHub Action écrite en Rust qui intègre automatiquement une proposition de code dès qu'une étiquette précise est ajoutée."
 lang = "Rust"
 url = "https://github.com/sudo-bot/action-pull-request-merge"
 
-[tech]
-header = "Technologies"
+[method]
+eyebrow = "Méthode"
+title = "Avancer par étapes, du premier bilan à un outil serein."
+step1-title = "Cadrer"
+step1-text = "Regarder ce qui existe, classer les risques et fixer des objectifs clairs."
+step2-title = "Construire"
+step2-text = "Développer ou moderniser par petits lots, vérifiables à chaque étape."
+step3-title = "Fiabiliser"
+step3-text = "Ajouter tests, supervision et documentation pour que le logiciel vive sans nous."
+step4-title = "Résultat"
+step4-text = "Un outil assaini, une équipe autonome et des dépenses tenues."
 
-[services]
-header = "Services"
-content = "Ce que nous pouvons faire pour votre entreprise"
+[audit]
+card-eyebrow = "Exemple d'état des lieux"
+card-score = "42 %"
+card-status = "En cours de remise à niveau"
+row1-label = "Dépendances à jour"
+row2-label = "Tests automatisés"
+row3-label = "Documentation"
+row4-label = "Intégration continue"
+row5-label = "Alertes sécurité"
+eyebrow = "Diagnostic technique"
+title = "Où en est vraiment votre logiciel ?"
+content = "Décrivez votre situation : nous vous répondons avec un premier avis technique et les points à traiter d'abord."
+cta = "Ouvrir la discussion"
 
-[services.ai]
-title = "Conseil en IA"
-content = "Nous aidons les entreprises à adopter l'IA efficacement — de l'intégration de LLMs dans vos processus à l'amélioration de la qualité des résultats grâce à l'ajout de tests métier et la mise en place de barrières pour garantir un travail fiable."
-
-[services.dev]
-title = "Développement logiciel"
-content = "Développement full-stack en PHP, Rust, TypeScript et Angular. Nous concevons des logiciels robustes et maintenables pour le web et le backend."
-
-[services.lts]
-title = "Support à long terme"
-content = "Du code legacy vous freine ? Nous migrons, modernisons et maintenons les bases de code vieillissantes pour que vous puissiez avancer sans tout repartir de zéro."
-
-[services.infra]
-title = "Infrastructure"
-content = "Mise en place de serveurs, architecture réseau, migrations d'OS, infrastructure mail, supervision et déploiements conteneurisés avec Docker."
-
-[numbers]
-stars = "Étoiles GitHub"
-years = "Années d'activité"
-actions = "Actions GitHub"
-repos = "Dépôts"
+[about]
+eyebrow = "À propos"
+title = "Un partenaire qui"
+title-accent = "travaille sur le long terme."
+content = "Installée à Gourin, en Bretagne, Wdes SAS accompagne les entreprises sur le logiciel open-source, les API et plateformes métier, la facturation électronique, l'infrastructure et l'IA. Notre objectif : un code clair, entretenu et libre."
+founder = "Dirigée par <strong><a href=\"https://williamdes.eu\" target=\"_blank\" rel=\"noopener\">William Desportes</a></strong>, ingénieur logiciel et mainteneur open-source (phpMyAdmin, Debian, Doctum), Wdes SAS met cette pratique quotidienne au service de vos projets."
+link = "Voir nos projets"
+chip1 = "Open-source"
+chip2 = "Mainteneur Debian"
+chip3 = "phpMyAdmin"
+photo-alt = "Portrait du fondateur de Wdes SAS"
 
 [contact]
-header = "Contactez-nous"
-content = "Un projet en tête ? Besoin d'aide avec du code legacy ou l'intégration de l'IA ?"
+title = "Un projet en tête ou un logiciel à reprendre ?"
+content = "Une question, une migration, un outil ancien à remettre d'aplomb : écrivez-nous."
 cta = "Écrivez-nous"
+secondary = "Voir nos services"
 
 [footer]
-designed_by = "Thème conçu par"
-motd = "Une expertise d'ingénierie pour votre entreprise"
-email = "Email : "
+motd = "Ingénierie open-source, infrastructure et IA"
 address = "Gourin (56110), Bretagne, France"
+nav-title = "Le site"
+contact-title = "Contact"
+legal-title = "Informations légales"
 legal-number = "SIRET : "
 legal-EUID-number = "Numéro EUID : "
 legal-intracom-number = "TVA : "
@@ -107,10 +256,39 @@ legal-DUNS-number = "D-U-N-S : "
 
 [hidden]
 back-to-top = "Retour en haut de page"
-twitter = "Twitter"
-github = "GitHub"
-gitlab = "GitLab"
-linkedin = "LinkedIn"
-email = "E-Mail"
+skip-to-content = "Aller au contenu"
+toggle-menu = "Ouvrir ou fermer le menu"
 legal = "Mentions légales"
+app-privacy = "Politique de confidentialité des applications"
 lang-switch = "English"
+
+[legal]
+page-title = "Mentions légales — Wdes SAS"
+heading = "Mentions légales"
+meta-description = "Mentions légales de Wdes SAS : éditeur, hébergement, infrastructure et informations légales."
+back = "Retour à l'accueil"
+infrastructure-title = "Infrastructure"
+infrastructure-content = "Ce site est un site statique généré avec Hugo et déployé automatiquement sur GitHub Pages depuis notre dépôt Git. Les mesures d'audience sont réalisées avec Matomo, auto-hébergé sur analytics.wdes.eu."
+hosting-title = "Hébergement"
+hosting-label = "GitHub Pages"
+hosting-address = "88 Colin P Kelly Jr St, San Francisco, CA 94107"
+hosting-contact = "Contact"
+publisher-title = "Directeur de la publication et éditeur du site"
+publisher-name = "William Desportes"
+email-label = "Email de contact :"
+
+[privacy]
+page-title = "Politique de confidentialité des applications — Wdes SAS"
+heading = "Politique de confidentialité - Applications"
+meta-description = "Politique de confidentialité des applications Wdes : informations collectées, tiers et contact."
+back = "Retour à l'accueil"
+collected-title = "Informations collectées par Wdes"
+collected-content = "Aucune information n'est collectée par les applications suivantes :"
+third-party-title = "Informations collectées par des tiers"
+third-party-content = "Sur les applications suivantes, il est possible que votre adresse IP soit collectée par des tiers :"
+third-party-item = "WdesAutoConnect (fr.wdes.autoconnect) : utilisation d'URLs tierces pour tester le code 204."
+changes-title = "Changements dans la politique"
+changes-content = "Les utilisateurs en seront toujours informés."
+security-title = "Sécurité et contact"
+contact-name = "William Desportes"
+email-label = "Email de contact :"
